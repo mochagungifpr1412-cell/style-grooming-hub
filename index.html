@@ -323,11 +323,11 @@
     </div>
   </section>
 
-  <!-- TAB 3: KATALOG 54 SLOT, CAPSULE VISUAL + GLOSARIUM 100% & GENERATOR WARNA -->
+  <!-- TAB 3: KATALOG, CAPSULE VISUAL + GLOSARIUM 100% & GENERATOR WARNA -->
   <section id="tab-style" class="tab">
     <div class="card">
       <h2>Katalog <span id="styleTitle">Potongan Rambut</span></h2>
-      <p class="small">Menampilkan 3 rekomendasi sesuai bentuk wajah aktif, atau klik <strong>Lihat Semua</strong>. Gambar dari folder <code>img/</code> bisa dicicil.</p>
+      <p class="small">Menampilkan 3 rekomendasi sesuai bentuk wajah aktif, atau klik <strong>Lihat Semua</strong>. Gambar dari subfolder <code>img/</code> siap ditampilkan.</p>
       <div class="pill-row" id="faceFilterPills"></div>
       <div class="catalog-grid" id="catalogGrid"></div>
     </div>
@@ -443,36 +443,46 @@ const DEFAULT_ROUTINES = {
 };
 
 const STYLE_ASSETS = {
-  "c-pompadour": { file: "img/cowok-pompadour.webp", title: "Modern Pompadour + High Fade", desc: "Samping tipis fade, atas bervolume disisir ke belakang." },
-  "c-quiff": { file: "img/cowok-quiff.webp", title: "Messy Quiff + Mid Taper", desc: "Tekstur atas natural agak naik ke depan, pas untuk rambut lurus tebal." },
-  "c-sidepart": { file: "img/cowok-sidepart.webp", title: "Textured Side Part", desc: "Belah samping rapi yang memberi kesan proporsional dan dewasa." },
-  "c-buzzcut": { file: "img/cowok-buzzcut.webp", title: "Buzz Cut / Crew Cut", desc: "Potongan pendek praktis yang menonjolkan struktur rahang." },
-  "c-fauxhawk": { file: "img/cowok-fauxhawk.webp", title: "Faux Hawk Taper", desc: "Bagian tengah sedikit tinggi untuk memberi ilusi wajah lebih panjang." },
-  "c-crop": { file: "img/cowok-crop.webp", title: "Textured French Crop", desc: "Poni pendek bertekstur dengan samping rapi, modern dan rendah perawatan." },
-  "c-fringe": { file: "img/cowok-fringe.webp", title: "Textured Fringe", desc: "Poni jatuh lembut untuk menyeimbangkan dahi yang lebar atau wajah panjang." },
-  "c-curtains": { file: "img/cowok-curtains.webp", title: "Two-Block / Curtains", desc: "Belah tengah/samping longgar yang memberi volume halus di sisi wajah." },
-  "c-slickback": { file: "img/cowok-slickback.webp", title: "Slick Back Mid Fade", desc: "Rambut disisir rapi ke belakang, cocok untuk tampilan formal." },
-  "c-crewcut": { file: "img/cowok-crewcut.webp", title: "Classic Crew Cut", desc: "Atas sedikit lebih panjang dari samping, bersih dan serbaguna." },
-  "w-layers": { file: "img/cewek-layers.webp", title: "Long Layers", desc: "Layer lembut membingkai pipi, membuat tampilan wajah lebih ringan." },
-  "w-curtain": { file: "img/cewek-curtainbangs.webp", title: "Long Layers + Curtain Bangs", desc: "Poni tirai membelah lembut untuk menyeimbangkan dahi dan tulang pipi." },
-  "w-lob": { file: "img/cewek-lob.webp", title: "Long Bob / Lob", desc: "Potongan sebahu memanjang yang memberi ilusi wajah lebih jenjang." },
-  "w-wavy": { file: "img/cewek-wavy.webp", title: "Soft Wavy Layers", desc: "Gelombang halus di bagian bawah untuk melembutkan sudut rahang." },
-  "w-bluntbob": { file: "img/cewek-bluntbob.webp", title: "Blunt Bob Sebahu", desc: "Potongan rata sebahu yang menambah kesan lebar di wajah panjang." },
-  "w-shaggy": { file: "img/cewek-shaggy.webp", title: "Soft Shaggy Layer", desc: "Tekstur berlapis ringan untuk rambut tebal agar tidak mengembang." },
-  "w-sidepart": { file: "img/cewek-sidepart.webp", title: "Long Side Part", desc: "Belah samping asimetris yang efektif menyamarkan pipi penuh." },
-  "w-pixie": { file: "img/cewek-pixie.webp", title: "Soft Pixie Cut", desc: "Potongan pendek segar yang menonjolkan fitur tulang pipi dan mata." },
-  "w-wolfcut": { file: "img/cewek-wolfcut.webp", title: "Soft Wolf Cut", desc: "Layer bertingkat modern dengan volume natural di sisi wajah." },
-  "w-bob": { file: "img/cewek-bob.webp", title: "Chin-Length Bob", desc: "Bob sebatas dagu yang mengisi area bawah untuk bentuk hati/diamond." },
-  "h-pashmina-loose": { file: "img/hijab-pashmina-loose.webp", title: "Pashmina Silk Loose", desc: "Lipatan jatuh lembut dan santai, pas untuk kasual & semi-formal." },
-  "h-segiempat-tegak": { file: "img/hijab-segiempat-tegak.webp", title: "Segi Empat Voal Tegak", desc: "Ujung dahi tegak sedikit maju agar wajah terlihat lebih tirus." },
-  "h-clean-ninja": { file: "img/hijab-clean-ninja.webp", title: "Clean Pashmina + Ciput Ninja", desc: "Rapi dan tertutup sempurna tanpa bergeser sepanjang hari." },
-  "h-syari": { file: "img/hijab-syari.webp", title: "Segi Empat Syar'i Layer", desc: "Potongan lebar menutup dada dengan lipatan samping yang anggun." },
-  "h-instan": { file: "img/hijab-instan.webp", title: "Pashmina Instan / Jersey", desc: "Praktis langsung pakai untuk aktivitas padat atau luar ruangan." },
-  "h-pashmina-layer": { file: "img/hijab-pashmina-layer.webp", title: "Pashmina Layer Samping", desc: "Aksen lipatan di sisi pipi untuk menyeimbangkan wajah panjang." },
-  "h-segiempat-oval": { file: "img/hijab-segiempat-oval.webp", title: "Segi Empat Lengkung Oval", desc: "Bagian dahi dibentuk oval lembut untuk melembutkan rahang tegas." },
-  "h-inner-silang": { file: "img/hijab-inner-silang.webp", title: "Inner Silang + Pashmina", desc: "Aksen ciput silang di dahi memberi dimensi manis dan rapi." },
-  "h-voal-basic": { file: "img/hijab-voal-basic.webp", title: "Voal Basic Simpel", desc: "Gaya klasik harian yang ringan, menyerap keringat, dan mudah diatur." },
-  "h-turban": { file: "img/hijab-turban.webp", title: "Pashmina Lilit Rapi", desc: "Gaya modern ringkas yang menonjolkan area tulang pipi." }
+  // COWOK (10)
+  "c-pompadour": { file: "img/cowok/cowok-pompadour.webp", title: "Modern Pompadour + High Fade", desc: "Samping tipis fade, atas bervolume disisir ke belakang." },
+  "c-quiff": { file: "img/cowok/cowok-quiff.webp", title: "Messy Quiff + Mid Taper", desc: "Tekstur atas natural agak naik ke depan, pas untuk rambut lurus tebal." },
+  "c-sidepart": { file: "img/cowok/cowok-sidepart.webp", title: "Textured Side Part", desc: "Belah samping rapi yang memberi kesan proporsional dan dewasa." },
+  "c-buzzcut": { file: "img/cowok/cowok-buzzcut.webp", title: "Buzz Cut / Crew Cut", desc: "Potongan pendek praktis yang menonjolkan struktur rahang." },
+  "c-fauxhawk": { file: "img/cowok/cowok-fauxhawk.webp", title: "Faux Hawk Taper", desc: "Bagian tengah sedikit tinggi untuk memberi ilusi wajah lebih panjang." },
+  "c-crop": { file: "img/cowok/cowok-crop.webp", title: "Textured French Crop", desc: "Poni pendek bertekstur dengan samping rapi, modern dan rendah perawatan." },
+  "c-fringe": { file: "img/cowok/cowok-fringe.webp", title: "Textured Fringe", desc: "Poni jatuh lembut untuk menyeimbangkan dahi yang lebar atau wajah panjang." },
+  "c-curtains": { file: "img/cowok/cowok-curtains.webp", title: "Two-Block / Curtains", desc: "Belah tengah/samping longgar yang memberi volume halus di sisi wajah." },
+  "c-slickback": { file: "img/cowok/cowok-slickback.webp", title: "Slick Back Mid Fade", desc: "Rambut disisir rapi ke belakang, cocok untuk tampilan formal." },
+  "c-crewcut": { file: "img/cowok/cowok-crewcut.webp", title: "Classic Crew Cut", desc: "Atas sedikit lebih panjang dari samping, bersih dan serbaguna." },
+
+  // CEWEK (10)
+  "w-layers": { file: "img/cewek/cewek-layers.webp", title: "Long Layers", desc: "Layer lembut membingkai pipi, membuat tampilan wajah lebih ringan." },
+  "w-curtain": { file: "img/cewek/cewek-curtainbangs.webp", title: "Long Layers + Curtain Bangs", desc: "Poni tirai membelah lembut untuk menyeimbangkan dahi dan tulang pipi." },
+  "w-lob": { file: "img/cewek/cewek-lob.webp", title: "Long Bob / Lob", desc: "Potongan sebahu memanjang yang memberi ilusi wajah lebih jenjang." },
+  "w-wavy": { file: "img/cewek/cewek-wavy.webp", title: "Soft Wavy Layers", desc: "Gelombang halus di bagian bawah untuk melembutkan sudut rahang." },
+  "w-bluntbob": { file: "img/cewek/cewek-bluntbob.webp", title: "Blunt Bob Sebahu", desc: "Potongan rata sebahu yang menambah kesan lebar di wajah panjang." },
+  "w-shaggy": { file: "img/cewek/cewek-shaggy.webp", title: "Soft Shaggy Layer", desc: "Tekstur berlapis ringan untuk rambut tebal agar tidak mengembang." },
+  "w-sidepart": { file: "img/cewek/cewek-sidepart.webp", title: "Long Side Part", desc: "Belah samping asimetris yang efektif menyamarkan pipi penuh." },
+  "w-pixie": { file: "img/cewek/cewek-pixie.webp", title: "Soft Pixie Cut", desc: "Potongan pendek segar yang menonjolkan fitur tulang pipi dan mata." },
+  "w-wolfcut": { file: "img/cewek/cewek-wolfcut.webp", title: "Soft Wolf Cut", desc: "Layer bertingkat modern dengan volume natural di sisi wajah." },
+  "w-bob": { file: "img/cewek/cewek-bob.webp", title: "Chin-Length Bob", desc: "Bob sebatas dagu yang mengisi area bawah untuk bentuk hati/diamond." },
+
+  // HIJAB (15)
+  "h-pashmina-loose": { file: "img/hijab/hijab-pashmina-loose.webp", title: "Pashmina Silk Loose", desc: "Lipatan jatuh lembut dan santai, pas untuk kasual & semi-formal." },
+  "h-segiempat-tegak": { file: "img/hijab/hijab-segiempat-tegak.webp", title: "Segi Empat Voal Tegak", desc: "Ujung dahi tegak sedikit maju agar wajah terlihat lebih tirus." },
+  "h-clean-ninja": { file: "img/hijab/hijab-clean-ninja.webp", title: "Clean Pashmina + Ciput Ninja", desc: "Rapi dan tertutup sempurna tanpa bergeser sepanjang hari." },
+  "h-syari": { file: "img/hijab/hijab-syari.webp", title: "Segi Empat Syar'i Layer", desc: "Potongan lebar menutup dada dengan lipatan samping yang anggun." },
+  "h-instan": { file: "img/hijab/hijab-instan.webp", title: "Pashmina Instan / Jersey", desc: "Praktis langsung pakai untuk aktivitas padat atau luar ruangan." },
+  "h-pashmina-layer": { file: "img/hijab/hijab-pashmina-layer.webp", title: "Pashmina Layer Samping", desc: "Aksen lipatan di sisi pipi untuk menyeimbangkan wajah panjang." },
+  "h-segiempat-oval": { file: "img/hijab/hijab-segiempat-oval.webp", title: "Segi Empat Lengkung Oval", desc: "Bagian dahi dibentuk oval lembut untuk melembutkan rahang tegas." },
+  "h-inner-silang": { file: "img/hijab/hijab-inner-silang.webp", title: "Inner Silang + Pashmina", desc: "Aksen ciput silang di dahi memberi dimensi manis dan rapi." },
+  "h-voal-basic": { file: "img/hijab/hijab-voal-basic.webp", title: "Voal Basic Simpel", desc: "Gaya klasik harian yang ringan, menyerap keringat, dan mudah diatur." },
+  "h-turban": { file: "img/hijab/hijab-turban.webp", title: "Pashmina Lilit Rapi", desc: "Gaya modern ringkas yang menonjolkan area tulang pipi." },
+  "h-bergo": { file: "img/hijab/hijab-bergo.webp", title: "Bergo Harian Simpel", desc: "Hijab instan praktis berbahan adem dengan pet lembut, cocok untuk harian dan aktivitas cepat." },
+  "h-pashmina-clean": { file: "img/hijab/hijab-pashmina-clean.webp", title: "Pashmina Clean Look", desc: "Gaya lilit leher bersih tanpa banyak lipatan, pas untuk tampilan rapi dan modern." },
+  "h-pashmina-curve": { file: "img/hijab/hijab-pashmina-curve.webp", title: "Pashmina Oval / Curve", desc: "Bagian depan dan belakang melengkung lembut menutupi dada secara proporsional." },
+  "h-pashmina-kaos": { file: "img/hijab/hijab-pashmina-kaos.webp", title: "Pashmina Kaos Adem", desc: "Bahan kaos jatuh dan lentur, sangat nyaman dipakai seharian tanpa mudah kusut." },
+  "h-segiempat-ikat": { file: "img/hijab/hijab-segiempat-ikat.webp", title: "Segi Empat Ikat Belakang", desc: "Kedua ujung hijab diikat rapi ke belakang leher untuk tampilan clean dan bebas gerak." }
 };
 
 const FACE_MAP = {
@@ -494,123 +504,123 @@ const FACE_MAP = {
   },
   hijab: {
     oval: ["h-pashmina-loose", "h-segiempat-tegak", "h-clean-ninja"],
-    bulat: ["h-segiempat-tegak", "h-clean-ninja", "h-voal-basic"],
-    kotak: ["h-segiempat-oval", "h-pashmina-loose", "h-inner-silang"],
-    hati: ["h-voal-basic", "h-segiempat-oval", "h-clean-ninja"],
-    panjang: ["h-inner-silang", "h-pashmina-layer", "h-instan"],
-    diamond: ["h-turban", "h-syari", "h-pashmina-loose"]
+    bulat: ["h-segiempat-tegak", "h-pashmina-clean", "h-voal-basic"],
+    kotak: ["h-segiempat-oval", "h-pashmina-curve", "h-inner-silang"],
+    hati: ["h-voal-basic", "h-segiempat-oval", "h-segiempat-ikat"],
+    panjang: ["h-inner-silang", "h-pashmina-layer", "h-pashmina-kaos"],
+    diamond: ["h-turban", "h-syari", "h-bergo"]
   }
 };
 
 // Glosarium Visual Lengkap 100% Item (25 Item dengan Kategori)
 const GLOSSARY = {
   // ATASAN
-  "kaos-heavyweight": { cat: "Atasan", name: "Kaos Heavyweight / Polo Shirt", file: "img/item-kaos-heavyweight.webp", desc: "Kaos polos berbahan lebih tebal (24s/16s atau katun gramasi tinggi) sehingga tidak menerawang dan tidak mudah melar di leher. Polo shirt memberi kesan sedikit lebih rapi karena berkerah.", cut: "Regular atau slightly boxy", mat: "Katun combed tebal / pique (polo)" },
-  "kemeja-oxford": { cat: "Atasan", name: "Kemeja Oxford / Linen", file: "img/item-kemeja-oxford.webp", desc: "Kemeja klasik serbaguna dengan ujung kerah berkancing (button-down). Lebih santai dari kemeja kantor biasa, tapi jauh lebih rapi daripada kaos.", cut: "Regular / slim fit di bahu", mat: "Katun tenun agak tebal & bertekstur" },
-  "kemeja-polos-fit": { cat: "Atasan", name: "Kemeja Polos Fit di Bahu", file: "img/item-kemeja-polos.webp", desc: "Kemeja resmi warna dasar (putih/biru muda) dengan jahitan bahu tepat di ujung tulang bahu agar rapi saat dipadukan jas atau blazer.", cut: "Slim-regular formal", mat: "Katun poplin halus / campuran poly-cotton" },
-  "kaos-quickdry": { cat: "Atasan", name: "Kaos Quick-Dry / Base Layer", file: "img/item-quickdry.webp", desc: "Atasan tipis ringan yang cepat mengeringkan keringat, sangat cocok untuk aktivitas luar ruangan, lari, atau naik gunung.", cut: "Pas badan / regular sporty", mat: "Polyester, spandex, atau dry-fit" },
-  "blouse-katun": { cat: "Atasan", name: "Blouse Katun / Satin Matte", file: "img/item-blouse.webp", desc: "Atasan wanita dengan siluet lembut dan tidak kaku seperti kemeja pria. Cocok untuk tampilan harian maupun kerja.", cut: "Longgar atau sedikit fit di pinggang", mat: "Katun, rayon, atau satin matte" },
-  "tunik": { cat: "Atasan", name: "Tunik", file: "img/item-tunik.webp", desc: "Atasan panjang longgar yang menutupi area pinggul hingga paha atas, nyaman dipadukan dengan kulot atau straight pants.", cut: "Panjang sebatas paha/lutut", mat: "Katun poplin, rayon, atau linen" },
+  "kaos-heavyweight": { cat: "Atasan", name: "Kaos Heavyweight / Polo Shirt", file: "img/item/item-kaos-heavyweight.webp", desc: "Kaos polos berbahan lebih tebal (24s/16s atau katun gramasi tinggi) sehingga tidak menerawang dan tidak mudah melar di leher. Polo shirt memberi kesan sedikit lebih rapi karena berkerah.", cut: "Regular atau slightly boxy", mat: "Katun combed tebal / pique (polo)" },
+  "kemeja-oxford": { cat: "Atasan", name: "Kemeja Oxford / Linen", file: "img/item/item-kemeja-oxford.webp", desc: "Kemeja klasik serbaguna dengan ujung kerah berkancing (button-down). Lebih santai dari kemeja kantor biasa, tapi jauh lebih rapi daripada kaos.", cut: "Regular / slim fit di bahu", mat: "Katun tenun agak tebal & bertekstur" },
+  "kemeja-polos-fit": { cat: "Atasan", name: "Kemeja Polos Fit di Bahu", file: "img/item/item-kemeja-polos.webp", desc: "Kemeja resmi warna dasar (putih/biru muda) dengan jahitan bahu tepat di ujung tulang bahu agar rapi saat dipadukan jas atau blazer.", cut: "Slim-regular formal", mat: "Katun poplin halus / campuran poly-cotton" },
+  "kaos-quickdry": { cat: "Atasan", name: "Kaos Quick-Dry / Base Layer", file: "img/item/item-quickdry.webp", desc: "Atasan tipis ringan yang cepat mengeringkan keringat, sangat cocok untuk aktivitas luar ruangan, lari, atau naik gunung.", cut: "Pas badan / regular sporty", mat: "Polyester, spandex, atau dry-fit" },
+  "blouse-katun": { cat: "Atasan", name: "Blouse Katun / Satin Matte", file: "img/item/item-blouse.webp", desc: "Atasan wanita dengan siluet lembut dan tidak kaku seperti kemeja pria. Cocok untuk tampilan harian maupun kerja.", cut: "Longgar atau sedikit fit di pinggang", mat: "Katun, rayon, atau satin matte" },
+  "tunik": { cat: "Atasan", name: "Tunik", file: "img/item/item-tunik.webp", desc: "Atasan panjang longgar yang menutupi area pinggul hingga paha atas, nyaman dipadukan dengan kulot atau straight pants.", cut: "Panjang sebatas paha/lutut", mat: "Katun poplin, rayon, atau linen" },
 
   // OUTER
-  "overshirt": { cat: "Outer", name: "Overshirt / Jaket Trucker", file: "img/item-overshirt.webp", desc: "Kemeja tebal yang dipakai terbuka sebagai luaran (outer) di atas kaos polos.", cut: "Potongan kotak lurus sebatas pinggul", mat: "Twill, kanvas tipis, atau denim" },
-  "cardigan": { cat: "Outer", name: "Cardigan / Blazer Santai", file: "img/item-cardigan.webp", desc: "Luaran berkancing depan atau terbuka yang memberi dimensi rapi tanpa terasa kaku seperti jas formal.", cut: "Lurus sebatas pinggul", mat: "Rajut katun (knit) atau linen ringan" },
-  "windbreaker": { cat: "Outer", name: "Jaket Windbreaker / Kemeja Lapangan", file: "img/item-windbreaker.webp", desc: "Jaket tipis anti-angin dan percikan air ringan, atau kemeja lapangan bertangguh dengan saku dada.", cut: "Regular agar mudah melapisi kaos", mat: "Nilon, parasut, atau ripstop" },
-  "jas-blazer": { cat: "Outer", name: "Jas / Setelan Blazer", file: "img/item-jas.webp", desc: "Luaran formal berstruktur dengan bantalan bahu tipis. Warna paling serbaguna: navy dan charcoal (abu gelap).", cut: "Structured fit mengikuti bentuk bahu", mat: "Semi-wool atau gabardine" },
-  "uv-jacket": { cat: "Outer", name: "Jaket Ringan / UV Jacket", file: "img/item-uv-jacket.webp", desc: "Jaket berbahan sangat tipis dan adem dengan perlindungan sinar matahari, praktis dilipat untuk aktivitas outdoor.", cut: "Longgar sporty", mat: "Polyester tipis anti-UV" },
-  "long-vest": { cat: "Outer", name: "Long Vest / Blazer", file: "img/item-long-vest.webp", desc: "Luaran tanpa lengan (vest) atau berlengan (blazer) panjang yang dipakai di atas kemeja atau gamis polos.", cut: "Terbuka di depan, panjang sepaha/betis", mat: "Polyester, tweed, atau linen" },
+  "overshirt": { cat: "Outer", name: "Overshirt / Jaket Trucker", file: "img/item/item-overshirt.webp", desc: "Kemeja tebal yang dipakai terbuka sebagai luaran (outer) di atas kaos polos.", cut: "Potongan kotak lurus sebatas pinggul", mat: "Twill, kanvas tipis, atau denim" },
+  "cardigan": { cat: "Outer", name: "Cardigan / Blazer Santai", file: "img/item/item-cardigan.webp", desc: "Luaran berkancing depan atau terbuka yang memberi dimensi rapi tanpa terasa kaku seperti jas formal.", cut: "Lurus sebatas pinggul", mat: "Rajut katun (knit) atau linen ringan" },
+  "windbreaker": { cat: "Outer", name: "Jaket Windbreaker / Kemeja Lapangan", file: "img/item/item-windbreaker.webp", desc: "Jaket tipis anti-angin dan percikan air ringan, atau kemeja lapangan bertangguh dengan saku dada.", cut: "Regular agar mudah melapisi kaos", mat: "Nilon, parasut, atau ripstop" },
+  "jas-blazer": { cat: "Outer", name: "Jas / Setelan Blazer", file: "img/item/item-jas.webp", desc: "Luaran formal berstruktur dengan bantalan bahu tipis. Warna paling serbaguna: navy dan charcoal (abu gelap).", cut: "Structured fit mengikuti bentuk bahu", mat: "Semi-wool atau gabardine" },
+  "uv-jacket": { cat: "Outer", name: "Jaket Ringan / UV Jacket", file: "img/item/item-uv-jacket.webp", desc: "Jaket berbahan sangat tipis dan adem dengan perlindungan sinar matahari, praktis dilipat untuk aktivitas outdoor.", cut: "Longgar sporty", mat: "Polyester tipis anti-UV" },
+  "long-vest": { cat: "Outer", name: "Long Vest / Blazer", file: "img/item/item-long-vest.webp", desc: "Luaran tanpa lengan (vest) atau berlengan (blazer) panjang yang dipakai di atas kemeja atau gamis polos.", cut: "Terbuka di depan, panjang sepaha/betis", mat: "Polyester, tweed, atau linen" },
 
   // BAWAHAN & TERUSAN
-  "chino-straight": { cat: "Bawahan", name: "Celana Chino Straight", file: "img/item-chino-straight.webp", desc: "Celana kain kasual berwarna netral (khaki, olive, hitam, navy). Tidak kaku seperti celana kantor dan tidak ketat seperti jeans pensil.", cut: "Lurus dari paha sampai mata kaki", mat: "Katun twill lembut & agak melar" },
-  "celana-bahan": { cat: "Bawahan", name: "Celana Bahan / Trousers", file: "img/item-celana-bahan.webp", desc: "Celana panjang formal atau semi-formal dengan garis lipatan rapi di tengah kaki.", cut: "Straight atau slim-straight", mat: "Semi-wool, polyester, atau rayon" },
-  "celana-cargo": { cat: "Bawahan", name: "Celana Cargo / Quick-Dry", file: "img/item-cargo.webp", desc: "Celana panjang dengan saku samping tambahan yang fungsional dan tahan gesekan untuk kegiatan lapangan atau santai.", cut: "Regular / relaxed straight", mat: "Katun ripstop atau quick-dry stretch" },
-  "celana-kulot": { cat: "Bawahan", name: "Celana Kulot", file: "img/item-kulot.webp", desc: "Celana panjang berpipa lebar dan longgar, memberi ruang gerak luas dan menyamarkan bentuk paha/betis.", cut: "Lebar lurus dari pinggang ke bawah", mat: "Katun linen, twill, atau scubasoft" },
-  "rok-aline": { cat: "Bawahan", name: "Rok A-Line", file: "img/item-rok-aline.webp", desc: "Rok yang pas di bagian pinggang lalu melebar lembut ke bawah membentuk huruf 'A'.", cut: "Pas pinggang, melebar di bawah", mat: "Katun, linen, atau satin tebal" },
-  "gamis": { cat: "Terusan", name: "Gamis / Maxi Dress", file: "img/item-gamis.webp", desc: "Pakaian terusan panjang (one-piece) dari bahu hingga mata kaki. Jika ingin terlihat rapi, gunakan gamis polos sebagai dasar lalu tumpuk dengan outer.", cut: "Panjang semata kaki, potongan A-line", mat: "Ceruty, silk, katun toyobo, atau crinkle" },
-  "midi-dress": { cat: "Terusan", name: "Midi Dress", file: "img/item-midi-dress.webp", desc: "Terusan (dress) dengan panjang tanggung antara bawah lutut hingga pertengahan betis.", cut: "Pas pinggang, panjang di bawah lutut", mat: "Katun, linen, atau rayon adem" },
+  "chino-straight": { cat: "Bawahan", name: "Celana Chino Straight", file: "img/item/item-chino-straight.webp", desc: "Celana kain kasual berwarna netral (khaki, olive, hitam, navy). Tidak kaku seperti celana kantor dan tidak ketat seperti jeans pensil.", cut: "Lurus dari paha sampai mata kaki", mat: "Katun twill lembut & agak melar" },
+  "celana-bahan": { cat: "Bawahan", name: "Celana Bahan / Trousers", file: "img/item/item-celana-bahan.webp", desc: "Celana panjang formal atau semi-formal dengan garis lipatan rapi di tengah kaki.", cut: "Straight atau slim-straight", mat: "Semi-wool, polyester, atau rayon" },
+  "celana-cargo": { cat: "Bawahan", name: "Celana Cargo / Quick-Dry", file: "img/item/item-cargo.webp", desc: "Celana panjang dengan saku samping tambahan yang fungsional dan tahan gesekan untuk kegiatan lapangan atau santai.", cut: "Regular / relaxed straight", mat: "Katun ripstop atau quick-dry stretch" },
+  "celana-kulot": { cat: "Bawahan", name: "Celana Kulot", file: "img/item/item-kulot.webp", desc: "Celana panjang berpipa lebar dan longgar, memberi ruang gerak luas dan menyamarkan bentuk paha/betis.", cut: "Lebar lurus dari pinggang ke bawah", mat: "Katun linen, twill, atau scubasoft" },
+  "rok-aline": { cat: "Bawahan", name: "Rok A-Line", file: "img/item/item-rok-aline.webp", desc: "Rok yang pas di bagian pinggang lalu melebar lembut ke bawah membentuk huruf 'A'.", cut: "Pas pinggang, melebar di bawah", mat: "Katun, linen, atau satin tebal" },
+  "gamis": { cat: "Terusan", name: "Gamis / Maxi Dress", file: "img/item/item-gamis.webp", desc: "Pakaian terusan panjang (one-piece) dari bahu hingga mata kaki. Jika ingin terlihat rapi, gunakan gamis polos sebagai dasar lalu tumpuk dengan outer.", cut: "Panjang semata kaki, potongan A-line", mat: "Ceruty, silk, katun toyobo, atau crinkle" },
+  "midi-dress": { cat: "Terusan", name: "Midi Dress", file: "img/item/item-midi-dress.webp", desc: "Terusan (dress) dengan panjang tanggung antara bawah lutut hingga pertengahan betis.", cut: "Pas pinggang, panjang di bawah lutut", mat: "Katun, linen, atau rayon adem" },
 
   // HIJAB
-  "pashmina-silk": { cat: "Hijab", name: "Pashmina Silk", file: "img/item-pashmina-silk.webp", desc: "Hijab persegi panjang dengan sedikit kilau halus yang tampak elegan untuk acara resmi atau semi-formal.", cut: "Persegi panjang (biasa 180×75 cm)", mat: "Satin silk matte / textured silk" },
-  "voal-tegak": { cat: "Hijab", name: "Segi Empat Voal", file: "img/item-voal.webp", desc: "Hijab segi empat paling mudah dibentuk karena bagian dahinya bisa melengkung tegak tanpa mudah letoy.", cut: "Segi empat (110×110 / 120×120 cm)", mat: "Katun voal ringan & menyerap keringat" },
-  "hijab-instan": { cat: "Hijab", name: "Hijab Instan / Jersey", file: "img/item-hijab-instan.webp", desc: "Hijab siap pakai tanpa perlu jarum pentul, tidak mudah bergeser saat berkeringat atau beraktivitas di luar ruangan.", cut: "Instan menutup dada/leher", mat: "Jersey dingin & elastis" },
+  "pashmina-silk": { cat: "Hijab", name: "Pashmina Silk", file: "img/item/item-pashmina-silk.webp", desc: "Hijab persegi panjang dengan sedikit kilau halus yang tampak elegan untuk acara resmi atau semi-formal.", cut: "Persegi panjang (biasa 180×75 cm)", mat: "Satin silk matte / textured silk" },
+  "voal-tegak": { cat: "Hijab", name: "Segi Empat Voal", file: "img/item/item-voal.webp", desc: "Hijab segi empat paling mudah dibentuk karena bagian dahinya bisa melengkung tegak tanpa mudah letoy.", cut: "Segi empat (110×110 / 120×120 cm)", mat: "Katun voal ringan & menyerap keringat" },
+  "hijab-instan": { cat: "Hijab", name: "Hijab Instan / Jersey", file: "img/item/item-hijab-instan.webp", desc: "Hijab siap pakai tanpa perlu jarum pentul, tidak mudah bergeser saat berkeringat atau beraktivitas di luar ruangan.", cut: "Instan menutup dada/leher", mat: "Jersey dingin & elastis" },
 
   // SEPATU
-  "sneakers-minimalis": { cat: "Sepatu", name: "Sneakers Minimalis / Flat Shoes", file: "img/item-sneakers.webp", desc: "Sepatu santai berdesain bersih tanpa terlalu banyak motif atau warna mencolok, mudah masuk ke hampir semua outfit.", cut: "Low-top rapi / flat ramping", mat: "Kanvas, kulit sintetis, atau suede" },
-  "loafers-pantofel": { cat: "Sepatu", name: "Loafers / Derby / Pantofel", file: "img/item-loafers.webp", desc: "Sepatu semi-formal hingga formal yang langsung mengangkat tampilan kemeja dan celana bahan menjadi lebih dewasa.", cut: "Slip-on (loafers) atau bertali (derby/oxford)", mat: "Kulit asli / sintetis matte" },
-  "sepatu-trail": { cat: "Sepatu", name: "Sepatu Trail / Boots Outdoor", file: "img/item-trail.webp", desc: "Sepatu dengan sol bergerigi dalam (grip kuat) untuk menahan selip di jalan tanah, batu, atau rute trekking.", cut: "Low atau mid-cut penyangga engkel", mat: "Mesh tahan gesek & sol karet tebal" }
+  "sneakers-minimalis": { cat: "Sepatu", name: "Sneakers Minimalis / Flat Shoes", file: "img/item/item-sneakers.webp", desc: "Sepatu santai berdesain bersih tanpa terlalu banyak motif atau warna mencolok, mudah masuk ke hampir semua outfit.", cut: "Low-top rapi / flat ramping", mat: "Kanvas, kulit sintetis, atau suede" },
+  "loafers-pantofel": { cat: "Sepatu", name: "Loafers / Derby / Pantofel", file: "img/item/item-loafers.webp", desc: "Sepatu semi-formal hingga formal yang langsung mengangkat tampilan kemeja dan celana bahan menjadi lebih dewasa.", cut: "Slip-on (loafers) atau bertali (derby/oxford)", mat: "Kulit asli / sintetis matte" },
+  "sepatu-trail": { cat: "Sepatu", name: "Sepatu Trail / Boots Outdoor", file: "img/item/item-trail.webp", desc: "Sepatu dengan sol bergerigi dalam (grip kuat) untuk menahan selip di jalan tanah, batu, atau rute trekking.", cut: "Low atau mid-cut penyangga engkel", mat: "Mesh tahan gesek & sol karet tebal" }
 };
 
-// Capsule Wardrobe (12 Outfit Lengkap — 100% sinkron dengan folder img/)
+// Capsule Wardrobe (12 Outfit Lengkap — 100% sinkron dengan folder img/outfit/)
 const CAPSULE = {
   cowok: {
-    casual: { img: "img/outfit-cowok-casual.webp", items: [
+    casual: { img: "img/outfit/outfit-cowok-casual.webp", items: [
       { label: "Atasan", text: "Kaos polos heavyweight / polo shirt", term: "kaos-heavyweight" },
       { label: "Outer", text: "Overshirt / Jaket Trucker", term: "overshirt" },
       { label: "Bawahan", text: "Celana Chino Straight", term: "chino-straight" },
       { label: "Sepatu", text: "Sneakers putih/netral minimalis", term: "sneakers-minimalis" }
     ]},
-    smart: { img: "img/outfit-cowok-smart.webp", items: [
+    smart: { img: "img/outfit/outfit-cowok-smart.webp", items: [
       { label: "Atasan", text: "Kemeja Oxford / Linen (Beige)", term: "kemeja-oxford" },
       { label: "Bawahan", text: "Celana Bahan / Trousers (Charcoal)", term: "celana-bahan" },
       { label: "Sepatu", text: "Loafers / Derby kulit cokelat", term: "loafers-pantofel" }
     ]},
-    earth: { img: "img/outfit-cowok-earth.webp", items: [
+    earth: { img: "img/outfit/outfit-cowok-earth.webp", items: [
       { label: "Atasan", text: "Kaos polos putih", term: "kaos-heavyweight" },
       { label: "Outer", text: "Overshirt warna Olive", term: "overshirt" },
       { label: "Bawahan", text: "Celana Chino warna Khaki", term: "chino-straight" },
       { label: "Sepatu", text: "Sneakers kanvas krem/putih", term: "sneakers-minimalis" }
     ]},
-    mono: { img: "img/outfit-cowok-mono.webp", items: [
+    mono: { img: "img/outfit/outfit-cowok-mono.webp", items: [
       { label: "Atasan", text: "Polo shirt hitam minimalis", term: "kaos-heavyweight" },
       { label: "Bawahan", text: "Celana Bahan / Trousers abu-abu", term: "celana-bahan" },
       { label: "Sepatu", text: "Sneakers putih bersih", term: "sneakers-minimalis" }
     ]}
   },
   nonhijab: {
-    casual: { img: "img/outfit-cewek-casual.webp", items: [
+    casual: { img: "img/outfit/outfit-cewek-casual.webp", items: [
       { label: "Atasan", text: "Kaos ribbed / blouse putih", term: "blouse-katun" },
       { label: "Bawahan", text: "Jeans straight-cut biru muda", term: "celana-kulot" },
       { label: "Sepatu", text: "Sneakers putih minimalis", term: "sneakers-minimalis" }
     ]},
-    smart: { img: "img/outfit-cewek-smart.webp", items: [
+    smart: { img: "img/outfit/outfit-cewek-smart.webp", items: [
       { label: "Atasan", text: "Blouse dalaman putih polos", term: "blouse-katun" },
       { label: "Outer", text: "Blazer terstruktur warna Cream", term: "long-vest" },
       { label: "Bawahan", text: "Celana Bahan / Kulot Mocca", term: "celana-bahan" },
       { label: "Sepatu", text: "Pointed flat shoes / heels", term: "loafers-pantofel" }
     ]},
-    earth: { img: "img/outfit-cewek-earth.webp", items: [
+    earth: { img: "img/outfit/outfit-cewek-earth.webp", items: [
       { label: "Atasan", text: "Kaos putih basic", term: "blouse-katun" },
       { label: "Outer", text: "Cardigan rajut warna Sage", term: "cardigan" },
       { label: "Bawahan", text: "Celana linen / kulot Beige", term: "celana-kulot" },
       { label: "Sepatu", text: "Sandal flat cokelat hangat", term: "sneakers-minimalis" }
     ]},
-    mono: { img: "img/outfit-cewek-mono.webp", items: [
+    mono: { img: "img/outfit/outfit-cewek-mono.webp", items: [
       { label: "Atasan", text: "Kemeja putih / off-white rapi", term: "kemeja-polos-fit" },
       { label: "Bawahan", text: "Celana Bahan / Trousers hitam", term: "celana-bahan" },
       { label: "Sepatu", text: "Loafers kulit hitam", term: "loafers-pantofel" }
     ]}
   },
   hijab: {
-    casual: { img: "img/outfit-hijab-casual.webp", items: [
+    casual: { img: "img/outfit/outfit-hijab-casual.webp", items: [
       { label: "Atasan", text: "Tunik / kemeja lengan panjang off-white", term: "tunik" },
       { label: "Bawahan", text: "Celana denim kulot / relaxed", term: "celana-kulot" },
       { label: "Hijab", text: "Pashmina taupe / dusty pink", term: "pashmina-silk" },
       { label: "Sepatu", text: "Sneakers putih bersih", term: "sneakers-minimalis" }
     ]},
-    smart: { img: "img/outfit-hijab-smart.webp", items: [
+    smart: { img: "img/outfit/outfit-hijab-smart.webp", items: [
       { label: "Atasan", text: "Kemeja dalaman putih / cream", term: "kemeja-polos-fit" },
       { label: "Outer", text: "Blazer terstruktur warna Navy", term: "jas-blazer" },
       { label: "Bawahan", text: "Celana Bahan warna Cream", term: "celana-bahan" },
       { label: "Hijab", text: "Segi Empat Voal / Pashmina cream", term: "voal-tegak" },
       { label: "Sepatu", text: "Heels pendek / flat shoes nude", term: "loafers-pantofel" }
     ]},
-    earth: { img: "img/outfit-hijab-earth.webp", items: [
+    earth: { img: "img/outfit/outfit-hijab-earth.webp", items: [
       { label: "Atasan", text: "Kemeja linen warna Terracotta", term: "kemeja-oxford" },
       { label: "Bawahan", text: "Rok plisket / A-Line warna Cream", term: "rok-aline" },
       { label: "Hijab", text: "Pashmina cream hangat", term: "pashmina-silk" },
       { label: "Sepatu", text: "Mules / flat shoes cokelat", term: "loafers-pantofel" }
     ]},
-    mono: { img: "img/outfit-hijab-mono.webp", items: [
+    mono: { img: "img/outfit/outfit-hijab-mono.webp", items: [
       { label: "Atasan", text: "Kemeja abu muda / light grey", term: "kemeja-polos-fit" },
       { label: "Bawahan", text: "Celana Bahan / Trousers hitam", term: "celana-bahan" },
       { label: "Hijab", text: "Pashmina / Voal hitam", term: "voal-tegak" },
@@ -698,7 +708,7 @@ function renderProducts() {
 function addProduct() { const name = document.getElementById("prodName").value.trim(), date = document.getElementById("prodDate").value; if (!name) return; const p = getState("products", []); p.push({ name, date }); setState("products", p); document.getElementById("prodName").value = ""; renderProducts(); }
 function delProduct(i) { const p = getState("products", []); p.splice(i, 1); setState("products", p); renderProducts(); }
 
-/* Catalog 54 Slots */
+/* Catalog */
 function setCatalogFilter(f) { catalogFilter = f; renderCatalog(); }
 function renderCatalog() {
   const face = getState("face_shape", "oval");
@@ -707,7 +717,10 @@ function renderCatalog() {
     <button class="opt-pill ${catalogFilter === 'active' ? 'active' : ''}" onclick="setCatalogFilter('active')">Rekomendasi (${face.toUpperCase()})</button>
     <button class="opt-pill ${catalogFilter === 'all' ? 'active' : ''}" onclick="setCatalogFilter('all')">Lihat Semua</button>
   `;
-  let ids = catalogFilter === "active" ? (FACE_MAP[currentMode][face] || FACE_MAP[currentMode].oval) : Array.from(new Set(Object.values(FACE_MAP[currentMode]).flat()));
+  const prefix = currentMode === "cowok" ? "c-" : currentMode === "nonhijab" ? "w-" : "h-";
+  let ids = catalogFilter === "active"
+    ? (FACE_MAP[currentMode][face] || FACE_MAP[currentMode].oval)
+    : Object.keys(STYLE_ASSETS).filter(k => k.startsWith(prefix));
   document.getElementById("catalogGrid").innerHTML = ids.map(id => {
     const item = STYLE_ASSETS[id], custom = localStorage.getItem("sgh_img_" + id), src = custom || item.file, fb = makeFallbackSvg(item.title, item.file);
     return `
