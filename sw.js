@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sgh-v6-cache-v6';
+const CACHE_NAME = 'sgh-v6-cache-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
