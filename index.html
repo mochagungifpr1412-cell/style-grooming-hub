@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Style & Grooming Hub — v6 (Icon & Full Glossary Edition)</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --card: #ffffff;
+    --card-2: #f1f5f9;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #2f6f5e;
+    --accent-soft: #e6f2ee;
+    --accent-2: #0f766e;
+    --warn: #b45309;
+    --danger: #b91c1c;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 86px; line-height: 1.48; }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 249, 246, 0.94); backdrop-filter: blur(10px);
+    padding: 14px 16px; border-bottom: 1px solid var(--border);
+  }
+  .brand { font-weight: 800; font-size: 1.08rem; display: flex; justify-content: space-between; align-items: center; color: var(--text); }
+  .badge { font-size: 0.68rem; background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 99px; font-weight: 700; }
+  .mode-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .mode-btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--muted);
+    padding: 8px 4px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+  }
+  .mode-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+  main { max-width: 660px; margin: 0 auto; padding: 14px; }
+  .tab { display: none; }
+  .tab.active { display: block; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .card h2 { font-size: 1rem; margin-bottom: 4px; color: var(--text); }
+  .card h3 { font-size: 0.88rem; margin: 12px 0 6px; color: var(--accent); }
+  .muted { color: var(--muted); font-size: 0.82rem; }
+  .small { font-size: 0.75rem; color: var(--muted); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: none; border-radius: 10px; padding: 10px 14px; font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; background: var(--accent); color: #ffffff; width: 100%; transition: 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+  .btn.danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+
+  /* Checklist */
+  .check-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px; margin-top: 8px; cursor: pointer;
+  }
+  .check-item input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+  .check-item.done span { text-decoration: line-through; color: var(--muted); }
+
+  /* 28-day cycle */
+  .cycle-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+  .day-dot {
+    aspect-ratio: 1; border-radius: 8px; background: var(--card-2);
+    display: flex; align-items: center; justify-content: center; font-size: 0.72rem; cursor: pointer;
+    color: var(--muted); border: 1px solid var(--border); font-weight: 600;
+  }
+  .day-dot.done { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Studio Canvas */
+  .studio-box {
+    position: relative; width: 100%; aspect-ratio: 3/4; background: #0f172a;
+    border-radius: 14px; overflow: hidden; border: 1px solid var(--border); margin-top: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #previewCanvas, #cameraVideo { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #overlayGuides { position: absolute; inset: 0; pointer-events: none; }
+  .placeholder-text { position: absolute; text-align: center; padding: 20px; color: #cbd5e1; font-size: 0.82rem; }
+  .slider-row { margin-top: 8px; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); margin-bottom: 2px; }
+  .slider-row input[type=range] { width: 100%; accent-color: var(--accent); }
+  .swatch-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
+  .swatch { width: 40px; height: 40px; border-radius: 10px; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border); flex-shrink: 0; }
+
+  .q-group { margin-top: 10px; }
+  .q-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+  select, input[type=text], input[type=date] {
+    width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 0.82rem;
+  }
+
+  /* Filter Pills */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .opt-pill {
+    padding: 6px 10px; border-radius: 99px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--muted); font-size: 0.73rem; font-weight: 600; cursor: pointer;
+  }
+  .opt-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Catalog Cards */
+  .catalog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  @media (max-width: 420px) { .catalog-grid { grid-template-columns: 1fr; } }
+  .style-card {
+    border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--bg);
+    display: flex; flex-direction: column;
+  }
+  .img-wrap {
+    position: relative; width: 100%; aspect-ratio: 4/5; background: #eae8e3; overflow: hidden;
+  }
+  .img-wrap.wide { aspect-ratio: 16/10; }
+  .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .img-actions { position: absolute; bottom: 8px; right: 8px; display: flex; gap: 4px; }
+  .mini-btn {
+    background: rgba(30,41,59,0.85); color: #fff; border: none; padding: 4px 8px;
+    font-size: 0.68rem; border-radius: 7px; cursor: pointer; font-weight: 600; backdrop-filter: blur(4px);
+  }
+  .mini-btn.reset { background: rgba(185,28,28,0.88); }
+  .style-card-body { padding: 10px; }
+  .style-card-body h4 { font-size: 0.84rem; margin-bottom: 3px; color: var(--text); }
+  .style-card-body p { font-size: 0.72rem; color: var(--muted); }
+  .tag {
+    display: inline-block; font-size: 0.65rem; font-weight: 700; padding: 2px 7px;
+    border-radius: 99px; background: var(--accent-soft); color: var(--accent); margin-bottom: 5px;
+  }
+  .file-hint { font-family: monospace; font-size: 0.66rem; color: #475569; margin-top: 5px; display: block; }
+
+  /* Capsule Wardrobe (Visual + Tap-to-Preview One Door) */
+  .capsule-box { margin-top: 10px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
+  .capsule-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 0.8rem; padding: 7px 0; border-bottom: 1px dashed var(--border); }
+  .capsule-row:last-child { border-bottom: none; }
+  .term-link {
+    color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-style: dotted;
+    text-underline-offset: 3px; cursor: pointer; background: none; border: none; font-size: 0.8rem; text-align: right;
+  }
+  .term-link:hover { color: var(--accent-2); }
+
+  /* Glossary Browse List inside Modal */
+  .glossary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .glossary-mini-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 8px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; text-align: left;
+  }
+  .glossary-mini-card:hover { border-color: var(--accent); }
+  .glossary-mini-card strong { font-size: 0.78rem; color: var(--text); }
+  .glossary-mini-card span { font-size: 0.66rem; color: var(--accent); font-weight: 600; }
+
+  /* One-Door Visual & Glossary Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 60;
+    display: none; align-items: flex-end; justify-content: center; backdrop-filter: blur(2px);
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    background: var(--card); width: 100%; max-width: 660px; border-radius: 20px 20px 0 0;
+    padding: 16px 16px 24px; max-height: 85vh; overflow-y: auto; box-shadow: 0 -4px 24px rgba(0,0,0,0.12);
+    animation: slideUp 0.2s ease-out;
+  }
+  @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .modal-close { background: var(--card-2); border: none; width: 30px; height: 30px; border-radius: 99px; font-size: 1rem; cursor: pointer; color: var(--text); }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .info-pill { background: var(--bg); border: 1px solid var(--border); padding: 8px 10px; border-radius: 10px; font-size: 0.74rem; }
+  .info-pill strong { display: block; color: var(--accent); font-size: 0.68rem; text-transform: uppercase; margin-bottom: 2px; }
+
+  /* Color Generator (Realistic SVG Silhouettes) */
+  .palette-bars { display: flex; height: 22px; border-radius: 8px; overflow: hidden; margin: 10px 0; border: 1px solid var(--border); }
+  .outfit-preview {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; margin-top: 10px;
+  }
+  .outfit-preview svg { width: 100%; max-width: 240px; height: auto; display: block; }
+
+  /* Product Guide */
+  .ing-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .ing-item:last-child { border-bottom: none; }
+  .ing-item h3 { margin-top: 0; }
+  .ex-box { margin-top: 6px; padding: 8px 10px; background: var(--bg); border-radius: 10px; border: 1px solid var(--border); font-size: 0.74rem; }
+
+  nav.bottom {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 6px 4px 10px;
+  }
+  .nav-btn {
+    background: none; border: none; color: var(--muted); font-size: 0.68rem; font-weight: 600;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px;
+  }
+  .nav-btn span.ico { font-size: 1.15rem; }
+  .nav-btn.active { color: var(--accent); }
+</style>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6f5e">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <img src="icon.png" alt="SGH" style="width:28px;height:28px;border-radius:7px;object-fit:cover;border:1px solid var(--border);" onerror="this.style.display='none'">
+      <span>Style & Grooming Hub</span>
+    </div>
+    <span class="badge">v6 • Kamus Lengkap</span>
+  </div>
+  <div class="mode-switch">
+    <button class="mode-btn active" data-mode="cowok" onclick="setMode('cowok')">Cowok</button>
+    <button class="mode-btn" data-mode="nonhijab" onclick="setMode('nonhijab')">Cewek</button>
+    <button class="mode-btn" data-mode="hijab" onclick="setMode('hijab')">Hijab</button>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: RUTINITAS & SIKLUS -->
+  <section id="tab-routine" class="tab active">
+    <div class="card">
+      <h2>Checklist Hari Ini (<span id="modeLabel">Cowok</span>)</h2>
+      <p class="muted">Pantau rutinitas harian agar hasil perawatan kulit & lipatan lebih konsisten.</p>
+      <div id="routineList"></div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn secondary" onclick="resetTodayRoutine()">Reset Hari Ini</button>
+        <button class="btn" onclick="markCycleDay()">Tandai Siklus Selesai</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Siklus Regenerasi Kulit (28 Hari)</h2>
+      <p class="muted">Progress: <strong id="cycleCount">0</strong>/28 hari selesai. Ketuk kotak untuk menandai.</p>
+      <div class="cycle-grid" id="cycleGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Catatan Masa Simpan Produk (PAO)</h2>
+      <div class="q-group"><input type="text" id="prodName" placeholder="Nama produk (mis: Sunscreen / Serum)"></div>
+      <div class="btn-row">
+        <input type="date" id="prodDate">
+        <button class="btn" onclick="addProduct()">+ Simpan</button>
+      </div>
+      <div id="productList" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: STUDIO ANALISIS LOKAL -->
+  <section id="tab-studio" class="tab">
+    <div class="card">
+      <h2>Studio Analisis (100% Lokal di HP)</h2>
+      <p class="small">Foto diproses langsung di memori browser HP kamu, <strong>tidak dikirim ke server mana pun</strong>. Gunakan cahaya alami dekat jendela.</p>
+
+      <div class="btn-row" style="margin-top:10px;">
+        <label class="btn" style="cursor:pointer;">Pilih Foto<input type="file" id="photoInput" accept="image/*" hidden onchange="loadPhoto(event)"></label>
+        <button class="btn secondary" onclick="toggleCamera()" id="camBtn">Buka Kamera</button>
+      </div>
+
+      <div class="studio-box">
+        <div class="placeholder-text" id="studioPlaceholder">Unggah foto wajah lurus atau buka kamera.<br><br>Ketuk area pipi/leher untuk membaca warna kulit & undertone.</div>
+        <video id="cameraVideo" autoplay playsinline style="display:none;"></video>
+        <canvas id="previewCanvas" style="display:none;"></canvas>
+        <svg id="overlayGuides" viewBox="0 0 300 400" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn secondary" id="captureBtn" style="display:none;" onclick="captureFrame()">Ambil Foto</button>
+        <button class="btn danger" onclick="clearPhoto()">Hapus Foto</button>
+      </div>
+
+      <h3>1. Kalibrasi Garis Bantu Wajah</h3>
+      <div class="slider-row"><label><span>Lebar Dahi</span><span id="vDahi">52%</span></label><input type="range" id="sDahi" min="30" max="80" value="52" oninput="updateGuides()"></div>
+      <div class="slider-row"><label><span>Lebar Tulang Pipi</span><span id="vPipi">58%</span></label><input type="range" id="sPipi" min="30" max="85" value="58" oninput="updateGuides()"></div>
+      <div class="slider-row"><label><span>Lebar Rahang</span><span id="vRahang">46%</span></label><input type="range" id="sRahang" min="25" max="80" value="46" oninput="updateGuides()"></div>
+      <div class="slider-row"><label><span>Panjang Wajah</span><span id="vPanjang">66%</span></label><input type="range" id="sPanjang" min="40" max="85" value="66" oninput="updateGuides()"></div>
+      <p class="small" style="margin-top:6px;">Estimasi dari garis: <strong id="faceFromOverlay" style="color:var(--accent);">Oval</strong></p>
+
+      <h3>2. Pipet Warna Kulit (Ketuk Foto)</h3>
+      <div class="swatch-row">
+        <div class="swatch" id="skinSwatch" style="background:#d4a373;"></div>
+        <div>
+          <div style="font-size:0.84rem;font-weight:700;" id="skinToneResult">Belum ada sampel foto</div>
+          <div class="small" id="skinRgb">Ketuk pipi/leher di atas foto untuk membaca RGB</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Kuis Verifikasi Mandiri (Metode ke-2)</h2>
+      <div class="q-group">
+        <label>Bentuk Wajah yang Paling Mirip</label>
+        <select id="qFace">
+          <option value="oval">Oval (Panjang, dagu membulat)</option>
+          <option value="bulat">Bulat (Pipi penuh, rahang lembut)</option>
+          <option value="kotak">Kotak (Rahang tegas, lebar sejajar)</option>
+          <option value="hati">Hati (Dahi lebar, dagu runcing)</option>
+          <option value="panjang">Oblong / Panjang</option>
+          <option value="diamond">Diamond (Pipi paling lebar)</option>
+        </select>
+      </div>
+      <div class="q-group">
+        <label>Warna Urat Nadi (Cahaya Matahari)</label>
+        <select id="qVein">
+          <option value="warm">Kehijauan / Zaitun (Warm)</option>
+          <option value="cool">Biru / Ungu (Cool)</option>
+          <option value="neutral">Campuran / Sulit dibedakan (Neutral)</option>
+        </select>
+      </div>
+      <div class="q-group">
+        <label>Perhiasan yang Paling Bikin Cerah</label>
+        <select id="qMetal">
+          <option value="warm">Emas / Gold (Warm)</option>
+          <option value="cool">Perak / Silver (Cool)</option>
+          <option value="neutral">Keduanya bagus (Neutral)</option>
+        </select>
+      </div>
+      <button class="btn" style="margin-top:12px;" onclick="saveAnalysis()">Simpan Hasil ke Profil</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: KATALOG 54 SLOT, CAPSULE VISUAL + GLOSARIUM 100% & GENERATOR WARNA -->
+  <section id="tab-style" class="tab">
+    <div class="card">
+      <h2>Katalog <span id="styleTitle">Potongan Rambut</span></h2>
+      <p class="small">Menampilkan 3 rekomendasi sesuai bentuk wajah aktif, atau klik <strong>Lihat Semua</strong>. Gambar dari folder <code>img/</code> bisa dicicil.</p>
+      <div class="pill-row" id="faceFilterPills"></div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Capsule Wardrobe (100% Bisa Diketuk)</h2>
+      <p class="small"><strong>Semua item bergaris bawah</strong> bisa diketuk untuk membuka gambar referensi & penjelasan bahasanya dalam satu pintu.</p>
+      <div class="pill-row" id="capsulePills"></div>
+      <div class="capsule-box" id="capsuleContent"></div>
+      <button class="btn secondary" style="margin-top:10px;" onclick="openAllGlossary()">📚 Lihat Semua Kamus Pakaian (<span id="glossaryTotalCount">25</span> Item)</button>
+    </div>
+
+    <div class="card">
+      <h2>Generator Warna & Layering</h2>
+      <p class="small">Undertone aktif: <strong id="activeUndertoneLabel" style="color:var(--accent);">WARM</strong> • Bentuk wajah: <strong id="activeFaceLabel" style="color:var(--accent);">OVAL</strong></p>
+      <div class="pill-row" id="outfitTypePills"></div>
+      <div class="palette-bars">
+        <div id="bar60" style="width:60%;background:#1e293b;"></div>
+        <div id="bar30" style="width:30%;background:#e2e8f0;"></div>
+        <div id="bar10" style="width:10%;background:#92400e;"></div>
+      </div>
+      <div id="paletteLabels" class="small"></div>
+      <div class="outfit-preview" id="outfitPreview"></div>
+      <button class="btn" style="margin-top:10px;" onclick="shufflePalette()">Acak Kombinasi Warna</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: KAMUS BAHAN AKTIF & PRODUK -->
+  <section id="tab-guide" class="tab">
+    <div class="card">
+      <h2>Kamus Bahan Aktif & Referensi Produk</h2>
+      <p class="muted">Panduan edukatif <strong>non-afiliasi</strong>. Semua contoh produk dipilih berdasarkan fungsi bahan aktif & registrasi BPOM.</p>
+      <div class="ing-item">
+        <h3>1. Niacinamide (2% – 5%)</h3>
+        <p class="small">Menghambat perpindahan pigmen gelap ke permukaan kulit, meratakan warna area lipatan, dan memperkuat <em>skin barrier</em>.</p>
+        <div class="ex-box"><strong>Contoh produk BPOM:</strong> Brighty Glowing Underarm Gel, Whitelab Underarm Cream, ERHA Truwhite Body Brightening Cream.</div>
+      </div>
+      <div class="ing-item">
+        <h3>2. Alpha Arbutin & Licorice Extract</h3>
+        <p class="small">Menekan produksi melanin berlebih secara lembut tanpa memicu iritasi berlebih pada kulit sensitif.</p>
+        <div class="ex-box"><strong>Contoh produk BPOM:</strong> PHERINI Armpit Brightening Cream, NPURE Licorice Moonlight Axillary Treatment, Wardah Crystal Secret Night Cream (area leher/luar).</div>
+      </div>
+      <div class="ing-item">
+        <h3>3. Gentle AHA / PHA (1–2x seminggu)</h3>
+        <p class="small">Eksfoliasi kimiawi lembut untuk mengangkat sel kulit mati di leher, ketiak, siku, dan lutut tanpa <em>scrub</em> kasar.</p>
+        <div class="ex-box"><strong>Catatan aman:</strong> Gunakan kadar rendah (<em>lactic acid</em>/PHA), hindari pemakaian langsung setelah bercukur.</div>
+      </div>
+      <div class="ing-item">
+        <h3>4. Ceramide & Panthenol</h3>
+        <p class="small">Menjaga kelembapan dan mengurangi gesekan antar-kulit di area lipatan agar tidak mudah iritasi dan menghitam.</p>
+        <div class="ex-box"><strong>Tips pemakaian:</strong> Oleskan tipis-tipis pada kulit yang sudah kering setelah mandi pagi dan malam.</div>
+      </div>
+      <div class="ing-item">
+        <h3>5. Piroctone Olamine / Zinc Pyrithione</h3>
+        <p class="small">Menjaga kesehatan kulit kepala, mengurangi rasa gatal dan lepek akibat keringat atau pemakaian hijab & helm.</p>
+        <div class="ex-box"><strong>Tips:</strong> Pastikan kulit kepala benar-benar kering sebelum memakai ciput/hijab atau tidur.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ONE-DOOR MODAL: VISUAL & GLOSSARY DETAIL -->
+<div class="modal-backdrop" id="glossaryModal" onclick="if(event.target===this) closeModal('glossaryModal')">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="modal-close" id="mBackBtn" style="display:none;font-size:0.85rem;" onclick="closeModal('glossaryModal');openAllGlossary();">←</button>
+        <h3 id="mTitle" style="margin:0;color:var(--text);">Istilah Pakaian</h3>
+      </div>
+      <button class="modal-close" onclick="closeModal('glossaryModal')">✕</button>
+    </div>
+    <div class="img-wrap wide" style="border-radius:12px;margin-bottom:10px;">
+      <img id="mImg" src="" alt="Preview">
+      <div class="img-actions">
+        <button class="mini-btn reset" id="mResetBtn" style="display:none;" onclick="resetGlossaryPhoto()">↺</button>
+        <label class="mini-btn">📷 Ganti<input type="file" accept="image/*" hidden onchange="updateGlossaryPhoto(this)"></label>
+      </div>
+    </div>
+    <p id="mDesc" class="muted" style="font-size:0.84rem;"></p>
+    <div class="info-grid">
+      <div class="info-pill"><strong>Ciri Potongan</strong><span id="mCut">-</span></div>
+      <div class="info-pill"><strong>Ciri Bahan</strong><span id="mMat">-</span></div>
+    </div>
+    <span id="mFileHint" class="file-hint" style="margin-top:10px;"></span>
+  </div>
+</div>
+
+<!-- MODAL: BROWSE SEMUA KAMUS PAKAIAN -->
+<div class="modal-backdrop" id="allGlossaryModal" onclick="if(event.target===this) closeModal('allGlossaryModal')">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3 style="margin:0;color:var(--text);">Kamus Pakaian (Semua Kategori)</h3>
+      <button class="modal-close" onclick="closeModal('allGlossaryModal')">✕</button>
+    </div>
+    <p class="small">Pilih kategori atau ketuk salah satu item untuk melihat gambar & penjelasannya.</p>
+    <div class="pill-row" id="glossaryCatPills"></div>
+    <div class="glossary-grid" id="glossaryAllGrid"></div>
+  </div>
+</div>
+
+<nav class="bottom">
+  <button class="nav-btn active" onclick="switchTab('routine', this)"><span class="ico">✓</span><span>Rutinitas</span></button>
+  <button class="nav-btn" onclick="switchTab('studio', this)"><span class="ico">◎</span><span>Studio</span></button>
+  <button class="nav-btn" onclick="switchTab('style', this)"><span class="ico">✦</span><span>Gaya</span></button>
+  <button class="nav-btn" onclick="switchTab('guide', this)"><span class="ico">≡</span><span>Kamus</span></button>
+</nav>
+
+<script>
+const DEFAULT_ROUTINES = {
+  cowok: ["Cuci muka pagi", "Sunscreen (wajah & leher)", "Pelembap/pencerah area lipatan", "Cuci muka & skincare malam", "Eksfoliasi lembut (1-2x/minggu)", "Hair tonic / serum rambut"],
+  nonhijab: ["Facial wash & toner pagi", "Serum pencerah & sunscreen", "Pelembap area lipatan", "Double cleansing malam", "Eksfoliasi lembut (1-2x/minggu)", "Hair serum / vitamin rambut"],
+  hijab: ["Facial wash & sunscreen", "Ciput & hijab bersih/kering", "Pelembap area lipatan (leher/ketiak)", "Double cleansing malam", "Eksfoliasi lembut (1-2x/minggu)", "Perawatan kulit kepala anti-lembap"]
+};
+
+const STYLE_ASSETS = {
+  "c-pompadour": { file: "img/cowok-pompadour.webp", title: "Modern Pompadour + High Fade", desc: "Samping tipis fade, atas bervolume disisir ke belakang." },
+  "c-quiff": { file: "img/cowok-quiff.webp", title: "Messy Quiff + Mid Taper", desc: "Tekstur atas natural agak naik ke depan, pas untuk rambut lurus tebal." },
+  "c-sidepart": { file: "img/cowok-sidepart.webp", title: "Textured Side Part", desc: "Belah samping rapi yang memberi kesan proporsional dan dewasa." },
+  "c-buzzcut": { file: "img/cowok-buzzcut.webp", title: "Buzz Cut / Crew Cut", desc: "Potongan pendek praktis yang menonjolkan struktur rahang." },
+  "c-fauxhawk": { file: "img/cowok-fauxhawk.webp", title: "Faux Hawk Taper", desc: "Bagian tengah sedikit tinggi untuk memberi ilusi wajah lebih panjang." },
+  "c-crop": { file: "img/cowok-crop.webp", title: "Textured French Crop", desc: "Poni pendek bertekstur dengan samping rapi, modern dan rendah perawatan." },
+  "c-fringe": { file: "img/cowok-fringe.webp", title: "Textured Fringe", desc: "Poni jatuh lembut untuk menyeimbangkan dahi yang lebar atau wajah panjang." },
+  "c-curtains": { file: "img/cowok-curtains.webp", title: "Two-Block / Curtains", desc: "Belah tengah/samping longgar yang memberi volume halus di sisi wajah." },
+  "c-slickback": { file: "img/cowok-slickback.webp", title: "Slick Back Mid Fade", desc: "Rambut disisir rapi ke belakang, cocok untuk tampilan formal." },
+  "c-crewcut": { file: "img/cowok-crewcut.webp", title: "Classic Crew Cut", desc: "Atas sedikit lebih panjang dari samping, bersih dan serbaguna." },
+  "w-layers": { file: "img/cewek-layers.webp", title: "Long Layers", desc: "Layer lembut membingkai pipi, membuat tampilan wajah lebih ringan." },
+  "w-curtain": { file: "img/cewek-curtainbangs.webp", title: "Long Layers + Curtain Bangs", desc: "Poni tirai membelah lembut untuk menyeimbangkan dahi dan tulang pipi." },
+  "w-lob": { file: "img/cewek-lob.webp", title: "Long Bob / Lob", desc: "Potongan sebahu memanjang yang memberi ilusi wajah lebih jenjang." },
+  "w-wavy": { file: "img/cewek-wavy.webp", title: "Soft Wavy Layers", desc: "Gelombang halus di bagian bawah untuk melembutkan sudut rahang." },
+  "w-bluntbob": { file: "img/cewek-bluntbob.webp", title: "Blunt Bob Sebahu", desc: "Potongan rata sebahu yang menambah kesan lebar di wajah panjang." },
+  "w-shaggy": { file: "img/cewek-shaggy.webp", title: "Soft Shaggy Layer", desc: "Tekstur berlapis ringan untuk rambut tebal agar tidak mengembang." },
+  "w-sidepart": { file: "img/cewek-sidepart.webp", title: "Long Side Part", desc: "Belah samping asimetris yang efektif menyamarkan pipi penuh." },
+  "w-pixie": { file: "img/cewek-pixie.webp", title: "Soft Pixie Cut", desc: "Potongan pendek segar yang menonjolkan fitur tulang pipi dan mata." },
+  "w-wolfcut": { file: "img/cewek-wolfcut.webp", title: "Soft Wolf Cut", desc: "Layer bertingkat modern dengan volume natural di sisi wajah." },
+  "w-bob": { file: "img/cewek-bob.webp", title: "Chin-Length Bob", desc: "Bob sebatas dagu yang mengisi area bawah untuk bentuk hati/diamond." },
+  "h-pashmina-loose": { file: "img/hijab-pashmina-loose.webp", title: "Pashmina Silk Loose", desc: "Lipatan jatuh lembut dan santai, pas untuk kasual & semi-formal." },
+  "h-segiempat-tegak": { file: "img/hijab-segiempat-tegak.webp", title: "Segi Empat Voal Tegak", desc: "Ujung dahi tegak sedikit maju agar wajah terlihat lebih tirus." },
+  "h-clean-ninja": { file: "img/hijab-clean-ninja.webp", title: "Clean Pashmina + Ciput Ninja", desc: "Rapi dan tertutup sempurna tanpa bergeser sepanjang hari." },
+  "h-syari": { file: "img/hijab-syari.webp", title: "Segi Empat Syar'i Layer", desc: "Potongan lebar menutup dada dengan lipatan samping yang anggun." },
+  "h-instan": { file: "img/hijab-instan.webp", title: "Pashmina Instan / Jersey", desc: "Praktis langsung pakai untuk aktivitas padat atau luar ruangan." },
+  "h-pashmina-layer": { file: "img/hijab-pashmina-layer.webp", title: "Pashmina Layer Samping", desc: "Aksen lipatan di sisi pipi untuk menyeimbangkan wajah panjang." },
+  "h-segiempat-oval": { file: "img/hijab-segiempat-oval.webp", title: "Segi Empat Lengkung Oval", desc: "Bagian dahi dibentuk oval lembut untuk melembutkan rahang tegas." },
+  "h-inner-silang": { file: "img/hijab-inner-silang.webp", title: "Inner Silang + Pashmina", desc: "Aksen ciput silang di dahi memberi dimensi manis dan rapi." },
+  "h-voal-basic": { file: "img/hijab-voal-basic.webp", title: "Voal Basic Simpel", desc: "Gaya klasik harian yang ringan, menyerap keringat, dan mudah diatur." },
+  "h-turban": { file: "img/hijab-turban.webp", title: "Pashmina Lilit Rapi", desc: "Gaya modern ringkas yang menonjolkan area tulang pipi." }
+};
+
+const FACE_MAP = {
+  cowok: {
+    oval: ["c-pompadour", "c-quiff", "c-sidepart"],
+    bulat: ["c-fauxhawk", "c-pompadour", "c-quiff"],
+    kotak: ["c-buzzcut", "c-crewcut", "c-sidepart"],
+    hati: ["c-fringe", "c-curtains", "c-crop"],
+    panjang: ["c-sidepart", "c-fringe", "c-curtains"],
+    diamond: ["c-quiff", "c-slickback", "c-crop"]
+  },
+  nonhijab: {
+    oval: ["w-layers", "w-curtain", "w-wavy"],
+    bulat: ["w-lob", "w-sidepart", "w-layers"],
+    kotak: ["w-wavy", "w-curtain", "w-shaggy"],
+    hati: ["w-bob", "w-curtain", "w-wavy"],
+    panjang: ["w-bluntbob", "w-wolfcut", "w-wavy"],
+    diamond: ["w-pixie", "w-bob", "w-sidepart"]
+  },
+  hijab: {
+    oval: ["h-pashmina-loose", "h-segiempat-tegak", "h-clean-ninja"],
+    bulat: ["h-segiempat-tegak", "h-clean-ninja", "h-voal-basic"],
+    kotak: ["h-segiempat-oval", "h-pashmina-loose", "h-inner-silang"],
+    hati: ["h-voal-basic", "h-segiempat-oval", "h-clean-ninja"],
+    panjang: ["h-inner-silang", "h-pashmina-layer", "h-instan"],
+    diamond: ["h-turban", "h-syari", "h-pashmina-loose"]
+  }
+};
+
+// Glosarium Visual Lengkap 100% Item (25 Item dengan Kategori)
+const GLOSSARY = {
+  // ATASAN
+  "kaos-heavyweight": { cat: "Atasan", name: "Kaos Heavyweight / Polo Shirt", file: "img/item-kaos-heavyweight.webp", desc: "Kaos polos berbahan lebih tebal (24s/16s atau katun gramasi tinggi) sehingga tidak menerawang dan tidak mudah melar di leher. Polo shirt memberi kesan sedikit lebih rapi karena berkerah.", cut: "Regular atau slightly boxy", mat: "Katun combed tebal / pique (polo)" },
+  "kemeja-oxford": { cat: "Atasan", name: "Kemeja Oxford / Linen", file: "img/item-kemeja-oxford.webp", desc: "Kemeja klasik serbaguna dengan ujung kerah berkancing (button-down). Lebih santai dari kemeja kantor biasa, tapi jauh lebih rapi daripada kaos.", cut: "Regular / slim fit di bahu", mat: "Katun tenun agak tebal & bertekstur" },
+  "kemeja-polos-fit": { cat: "Atasan", name: "Kemeja Polos Fit di Bahu", file: "img/item-kemeja-polos.webp", desc: "Kemeja resmi warna dasar (putih/biru muda) dengan jahitan bahu tepat di ujung tulang bahu agar rapi saat dipadukan jas atau blazer.", cut: "Slim-regular formal", mat: "Katun poplin halus / campuran poly-cotton" },
+  "kaos-quickdry": { cat: "Atasan", name: "Kaos Quick-Dry / Base Layer", file: "img/item-quickdry.webp", desc: "Atasan tipis ringan yang cepat mengeringkan keringat, sangat cocok untuk aktivitas luar ruangan, lari, atau naik gunung.", cut: "Pas badan / regular sporty", mat: "Polyester, spandex, atau dry-fit" },
+  "blouse-katun": { cat: "Atasan", name: "Blouse Katun / Satin Matte", file: "img/item-blouse.webp", desc: "Atasan wanita dengan siluet lembut dan tidak kaku seperti kemeja pria. Cocok untuk tampilan harian maupun kerja.", cut: "Longgar atau sedikit fit di pinggang", mat: "Katun, rayon, atau satin matte" },
+  "tunik": { cat: "Atasan", name: "Tunik", file: "img/item-tunik.webp", desc: "Atasan panjang longgar yang menutupi area pinggul hingga paha atas, nyaman dipadukan dengan kulot atau straight pants.", cut: "Panjang sebatas paha/lutut", mat: "Katun poplin, rayon, atau linen" },
+
+  // OUTER
+  "overshirt": { cat: "Outer", name: "Overshirt / Jaket Trucker", file: "img/item-overshirt.webp", desc: "Kemeja tebal yang dipakai terbuka sebagai luaran (outer) di atas kaos polos.", cut: "Potongan kotak lurus sebatas pinggul", mat: "Twill, kanvas tipis, atau denim" },
+  "cardigan": { cat: "Outer", name: "Cardigan / Blazer Santai", file: "img/item-cardigan.webp", desc: "Luaran berkancing depan atau terbuka yang memberi dimensi rapi tanpa terasa kaku seperti jas formal.", cut: "Lurus sebatas pinggul", mat: "Rajut katun (knit) atau linen ringan" },
+  "windbreaker": { cat: "Outer", name: "Jaket Windbreaker / Kemeja Lapangan", file: "img/item-windbreaker.webp", desc: "Jaket tipis anti-angin dan percikan air ringan, atau kemeja lapangan bertangguh dengan saku dada.", cut: "Regular agar mudah melapisi kaos", mat: "Nilon, parasut, atau ripstop" },
+  "jas-blazer": { cat: "Outer", name: "Jas / Setelan Blazer", file: "img/item-jas.webp", desc: "Luaran formal berstruktur dengan bantalan bahu tipis. Warna paling serbaguna: navy dan charcoal (abu gelap).", cut: "Structured fit mengikuti bentuk bahu", mat: "Semi-wool atau gabardine" },
+  "uv-jacket": { cat: "Outer", name: "Jaket Ringan / UV Jacket", file: "img/item-uv-jacket.webp", desc: "Jaket berbahan sangat tipis dan adem dengan perlindungan sinar matahari, praktis dilipat untuk aktivitas outdoor.", cut: "Longgar sporty", mat: "Polyester tipis anti-UV" },
+  "long-vest": { cat: "Outer", name: "Long Vest / Blazer", file: "img/item-long-vest.webp", desc: "Luaran tanpa lengan (vest) atau berlengan (blazer) panjang yang dipakai di atas kemeja atau gamis polos.", cut: "Terbuka di depan, panjang sepaha/betis", mat: "Polyester, tweed, atau linen" },
+
+  // BAWAHAN & TERUSAN
+  "chino-straight": { cat: "Bawahan", name: "Celana Chino Straight", file: "img/item-chino-straight.webp", desc: "Celana kain kasual berwarna netral (khaki, olive, hitam, navy). Tidak kaku seperti celana kantor dan tidak ketat seperti jeans pensil.", cut: "Lurus dari paha sampai mata kaki", mat: "Katun twill lembut & agak melar" },
+  "celana-bahan": { cat: "Bawahan", name: "Celana Bahan / Trousers", file: "img/item-celana-bahan.webp", desc: "Celana panjang formal atau semi-formal dengan garis lipatan rapi di tengah kaki.", cut: "Straight atau slim-straight", mat: "Semi-wool, polyester, atau rayon" },
+  "celana-cargo": { cat: "Bawahan", name: "Celana Cargo / Quick-Dry", file: "img/item-cargo.webp", desc: "Celana panjang dengan saku samping tambahan yang fungsional dan tahan gesekan untuk kegiatan lapangan atau santai.", cut: "Regular / relaxed straight", mat: "Katun ripstop atau quick-dry stretch" },
+  "celana-kulot": { cat: "Bawahan", name: "Celana Kulot", file: "img/item-kulot.webp", desc: "Celana panjang berpipa lebar dan longgar, memberi ruang gerak luas dan menyamarkan bentuk paha/betis.", cut: "Lebar lurus dari pinggang ke bawah", mat: "Katun linen, twill, atau scubasoft" },
+  "rok-aline": { cat: "Bawahan", name: "Rok A-Line", file: "img/item-rok-aline.webp", desc: "Rok yang pas di bagian pinggang lalu melebar lembut ke bawah membentuk huruf 'A'.", cut: "Pas pinggang, melebar di bawah", mat: "Katun, linen, atau satin tebal" },
+  "gamis": { cat: "Terusan", name: "Gamis / Maxi Dress", file: "img/item-gamis.webp", desc: "Pakaian terusan panjang (one-piece) dari bahu hingga mata kaki. Jika ingin terlihat rapi, gunakan gamis polos sebagai dasar lalu tumpuk dengan outer.", cut: "Panjang semata kaki, potongan A-line", mat: "Ceruty, silk, katun toyobo, atau crinkle" },
+  "midi-dress": { cat: "Terusan", name: "Midi Dress", file: "img/item-midi-dress.webp", desc: "Terusan (dress) dengan panjang tanggung antara bawah lutut hingga pertengahan betis.", cut: "Pas pinggang, panjang di bawah lutut", mat: "Katun, linen, atau rayon adem" },
+
+  // HIJAB
+  "pashmina-silk": { cat: "Hijab", name: "Pashmina Silk", file: "img/item-pashmina-silk.webp", desc: "Hijab persegi panjang dengan sedikit kilau halus yang tampak elegan untuk acara resmi atau semi-formal.", cut: "Persegi panjang (biasa 180×75 cm)", mat: "Satin silk matte / textured silk" },
+  "voal-tegak": { cat: "Hijab", name: "Segi Empat Voal", file: "img/item-voal.webp", desc: "Hijab segi empat paling mudah dibentuk karena bagian dahinya bisa melengkung tegak tanpa mudah letoy.", cut: "Segi empat (110×110 / 120×120 cm)", mat: "Katun voal ringan & menyerap keringat" },
+  "hijab-instan": { cat: "Hijab", name: "Hijab Instan / Jersey", file: "img/item-hijab-instan.webp", desc: "Hijab siap pakai tanpa perlu jarum pentul, tidak mudah bergeser saat berkeringat atau beraktivitas di luar ruangan.", cut: "Instan menutup dada/leher", mat: "Jersey dingin & elastis" },
+
+  // SEPATU
+  "sneakers-minimalis": { cat: "Sepatu", name: "Sneakers Minimalis / Flat Shoes", file: "img/item-sneakers.webp", desc: "Sepatu santai berdesain bersih tanpa terlalu banyak motif atau warna mencolok, mudah masuk ke hampir semua outfit.", cut: "Low-top rapi / flat ramping", mat: "Kanvas, kulit sintetis, atau suede" },
+  "loafers-pantofel": { cat: "Sepatu", name: "Loafers / Derby / Pantofel", file: "img/item-loafers.webp", desc: "Sepatu semi-formal hingga formal yang langsung mengangkat tampilan kemeja dan celana bahan menjadi lebih dewasa.", cut: "Slip-on (loafers) atau bertali (derby/oxford)", mat: "Kulit asli / sintetis matte" },
+  "sepatu-trail": { cat: "Sepatu", name: "Sepatu Trail / Boots Outdoor", file: "img/item-trail.webp", desc: "Sepatu dengan sol bergerigi dalam (grip kuat) untuk menahan selip di jalan tanah, batu, atau rute trekking.", cut: "Low atau mid-cut penyangga engkel", mat: "Mesh tahan gesek & sol karet tebal" }
+};
+
+// Capsule Wardrobe (12 Outfit Lengkap — 100% sinkron dengan folder img/)
+const CAPSULE = {
+  cowok: {
+    casual: { img: "img/outfit-cowok-casual.webp", items: [
+      { label: "Atasan", text: "Kaos polos heavyweight / polo shirt", term: "kaos-heavyweight" },
+      { label: "Outer", text: "Overshirt / Jaket Trucker", term: "overshirt" },
+      { label: "Bawahan", text: "Celana Chino Straight", term: "chino-straight" },
+      { label: "Sepatu", text: "Sneakers putih/netral minimalis", term: "sneakers-minimalis" }
+    ]},
+    smart: { img: "img/outfit-cowok-smart.webp", items: [
+      { label: "Atasan", text: "Kemeja Oxford / Linen (Beige)", term: "kemeja-oxford" },
+      { label: "Bawahan", text: "Celana Bahan / Trousers (Charcoal)", term: "celana-bahan" },
+      { label: "Sepatu", text: "Loafers / Derby kulit cokelat", term: "loafers-pantofel" }
+    ]},
+    earth: { img: "img/outfit-cowok-earth.webp", items: [
+      { label: "Atasan", text: "Kaos polos putih", term: "kaos-heavyweight" },
+      { label: "Outer", text: "Overshirt warna Olive", term: "overshirt" },
+      { label: "Bawahan", text: "Celana Chino warna Khaki", term: "chino-straight" },
+      { label: "Sepatu", text: "Sneakers kanvas krem/putih", term: "sneakers-minimalis" }
+    ]},
+    mono: { img: "img/outfit-cowok-mono.webp", items: [
+      { label: "Atasan", text: "Polo shirt hitam minimalis", term: "kaos-heavyweight" },
+      { label: "Bawahan", text: "Celana Bahan / Trousers abu-abu", term: "celana-bahan" },
+      { label: "Sepatu", text: "Sneakers putih bersih", term: "sneakers-minimalis" }
+    ]}
+  },
+  nonhijab: {
+    casual: { img: "img/outfit-cewek-casual.webp", items: [
+      { label: "Atasan", text: "Kaos ribbed / blouse putih", term: "blouse-katun" },
+      { label: "Bawahan", text: "Jeans straight-cut biru muda", term: "celana-kulot" },
+      { label: "Sepatu", text: "Sneakers putih minimalis", term: "sneakers-minimalis" }
+    ]},
+    smart: { img: "img/outfit-cewek-smart.webp", items: [
+      { label: "Atasan", text: "Blouse dalaman putih polos", term: "blouse-katun" },
+      { label: "Outer", text: "Blazer terstruktur warna Cream", term: "long-vest" },
+      { label: "Bawahan", text: "Celana Bahan / Kulot Mocca", term: "celana-bahan" },
+      { label: "Sepatu", text: "Pointed flat shoes / heels", term: "loafers-pantofel" }
+    ]},
+    earth: { img: "img/outfit-cewek-earth.webp", items: [
+      { label: "Atasan", text: "Kaos putih basic", term: "blouse-katun" },
+      { label: "Outer", text: "Cardigan rajut warna Sage", term: "cardigan" },
+      { label: "Bawahan", text: "Celana linen / kulot Beige", term: "celana-kulot" },
+      { label: "Sepatu", text: "Sandal flat cokelat hangat", term: "sneakers-minimalis" }
+    ]},
+    mono: { img: "img/outfit-cewek-mono.webp", items: [
+      { label: "Atasan", text: "Kemeja putih / off-white rapi", term: "kemeja-polos-fit" },
+      { label: "Bawahan", text: "Celana Bahan / Trousers hitam", term: "celana-bahan" },
+      { label: "Sepatu", text: "Loafers kulit hitam", term: "loafers-pantofel" }
+    ]}
+  },
+  hijab: {
+    casual: { img: "img/outfit-hijab-casual.webp", items: [
+      { label: "Atasan", text: "Tunik / kemeja lengan panjang off-white", term: "tunik" },
+      { label: "Bawahan", text: "Celana denim kulot / relaxed", term: "celana-kulot" },
+      { label: "Hijab", text: "Pashmina taupe / dusty pink", term: "pashmina-silk" },
+      { label: "Sepatu", text: "Sneakers putih bersih", term: "sneakers-minimalis" }
+    ]},
+    smart: { img: "img/outfit-hijab-smart.webp", items: [
+      { label: "Atasan", text: "Kemeja dalaman putih / cream", term: "kemeja-polos-fit" },
+      { label: "Outer", text: "Blazer terstruktur warna Navy", term: "jas-blazer" },
+      { label: "Bawahan", text: "Celana Bahan warna Cream", term: "celana-bahan" },
+      { label: "Hijab", text: "Segi Empat Voal / Pashmina cream", term: "voal-tegak" },
+      { label: "Sepatu", text: "Heels pendek / flat shoes nude", term: "loafers-pantofel" }
+    ]},
+    earth: { img: "img/outfit-hijab-earth.webp", items: [
+      { label: "Atasan", text: "Kemeja linen warna Terracotta", term: "kemeja-oxford" },
+      { label: "Bawahan", text: "Rok plisket / A-Line warna Cream", term: "rok-aline" },
+      { label: "Hijab", text: "Pashmina cream hangat", term: "pashmina-silk" },
+      { label: "Sepatu", text: "Mules / flat shoes cokelat", term: "loafers-pantofel" }
+    ]},
+    mono: { img: "img/outfit-hijab-mono.webp", items: [
+      { label: "Atasan", text: "Kemeja abu muda / light grey", term: "kemeja-polos-fit" },
+      { label: "Bawahan", text: "Celana Bahan / Trousers hitam", term: "celana-bahan" },
+      { label: "Hijab", text: "Pashmina / Voal hitam", term: "voal-tegak" },
+      { label: "Sepatu", text: "Flat shoes / loafers hitam", term: "loafers-pantofel" }
+    ]}
+  }
+};
+
+const PALETTES = {
+  warm: [
+    { d: ["Olive", "#4b5320"], s: ["Cream", "#f5f5dc"], a: ["Cokelat Tua", "#5c4033"], o: ["Krem/Khaki", "#c3b091"] },
+    { d: ["Krem/Khaki", "#c3b091"], s: ["Putih Hangat", "#faf0e6"], a: ["Terracotta", "#b85d3b"], o: ["Olive", "#556b2f"] },
+    { d: ["Cokelat Susu", "#8b6f4e"], s: ["Ivory", "#fffff0"], a: ["Hitam", "#1c1917"], o: ["Camel", "#b58d58"] }
+  ],
+  cool: [
+    { d: ["Navy", "#1e293b"], s: ["Putih Bersih", "#f8fafc"], a: ["Abu-abu", "#64748b"], o: ["Charcoal", "#334155"] },
+    { d: ["Hitam", "#0f172a"], s: ["Abu Terang", "#cbd5e1"], a: ["Biru Slate", "#3b82f6"], o: ["Navy", "#1e3a5f"] },
+    { d: ["Charcoal", "#334155"], s: ["Dusty Blue", "#93c5fd"], a: ["Burgundy", "#7f1d1d"], o: ["Abu Gelap", "#475569"] }
+  ],
+  neutral: [
+    { d: ["Hitam", "#111827"], s: ["Cream/Putih", "#f3f4f6"], a: ["Taupe", "#8b7d6b"], o: ["Sage", "#6b8e78"] },
+    { d: ["Navy", "#1e3a5f"], s: ["Beige", "#e6dcc8"], a: ["Abu Gelap", "#475569"], o: ["Khaki", "#b8aa90"] },
+    { d: ["Sage", "#6b8e78"], s: ["Off-White", "#f8f9fa"], a: ["Cokelat Kopi", "#4a3728"], o: ["Charcoal", "#374151"] }
+  ]
+};
+
+function makeFallbackSvg(title, filePath) {
+  const safe = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240"><rect width="320" height="240" fill="#eae8e3"/><rect x="115" y="42" width="90" height="90" rx="14" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/><text x="160" y="92" font-family="sans-serif" font-size="28" fill="#94a3b8" text-anchor="middle">👕</text><text x="160" y="164" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">${title}</text><text x="160" y="186" font-family="monospace" font-size="10" fill="#64748b" text-anchor="middle">${filePath}</text><text x="160" y="206" font-family="sans-serif" font-size="9" fill="#64748b" text-anchor="middle">Belum ada file — ketuk Ganti</text></svg>`);
+  return `data:image/svg+xml;charset=utf-8,${safe}`;
+}
+
+let currentMode = localStorage.getItem("sgh_mode") || "cowok";
+let camStream = null, paletteIdx = 0, outfitType = "setelan", catalogFilter = "active", capsuleKey = "casual";
+let activeGlossaryId = null, glossaryCatFilter = "Semua", openedFromAllList = false;
+
+function key(name) { return `sgh_${currentMode}_${name}`; }
+function getState(name, fallback) { try { return JSON.parse(localStorage.getItem(key(name))) ?? fallback; } catch { return fallback; } }
+function setState(name, val) { localStorage.setItem(key(name), JSON.stringify(val)); }
+
+function setMode(mode) {
+  currentMode = mode; localStorage.setItem("sgh_mode", mode);
+  if (mode === "cowok" && outfitType.startsWith("dress")) outfitType = "setelan";
+  document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+  renderAll();
+}
+function switchTab(tab, el) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.getElementById("tab-" + tab).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  el.classList.add("active");
+}
+function renderAll() {
+  document.getElementById("modeLabel").textContent = { cowok: "Cowok", nonhijab: "Cewek", hijab: "Hijab" }[currentMode];
+  document.getElementById("glossaryTotalCount").textContent = Object.keys(GLOSSARY).length;
+  renderRoutine(); renderCycle(); renderProducts(); renderCatalog(); renderCapsule(); renderStyle();
+}
+
+/* Routine */
+function renderRoutine() {
+  const list = DEFAULT_ROUTINES[currentMode], done = getState("today_done", {});
+  document.getElementById("routineList").innerHTML = list.map((item, i) => `
+    <label class="check-item ${done[i] ? 'done' : ''}"><input type="checkbox" ${done[i] ? 'checked' : ''} onchange="toggleRoutine(${i})"><span>${item}</span></label>
+  `).join("");
+}
+function toggleRoutine(i) { const d = getState("today_done", {}); d[i] = !d[i]; setState("today_done", d); renderRoutine(); }
+function resetTodayRoutine() { setState("today_done", {}); renderRoutine(); }
+
+/* 28-Day Cycle */
+function renderCycle() {
+  const days = getState("cycle_days", []);
+  document.getElementById("cycleCount").textContent = days.length;
+  document.getElementById("cycleGrid").innerHTML = Array.from({length: 28}, (_, i) => {
+    const d = i + 1; return `<div class="day-dot ${days.includes(d) ? 'done' : ''}" onclick="toggleCycleDay(${d})">${d}</div>`;
+  }).join("");
+}
+function toggleCycleDay(d) { let days = getState("cycle_days", []); days = days.includes(d) ? days.filter(x => x !== d) : [...days, d]; setState("cycle_days", days); renderCycle(); }
+function markCycleDay() { let days = getState("cycle_days", []); for (let i = 1; i <= 28; i++) { if (!days.includes(i)) { days.push(i); break; } } setState("cycle_days", days); renderCycle(); }
+
+/* Products */
+function renderProducts() {
+  const prods = getState("products", []), el = document.getElementById("productList");
+  if (!prods.length) { el.innerHTML = `<p class="small">Belum ada produk tercatat.</p>`; return; }
+  el.innerHTML = prods.map((p, i) => `<div class="check-item" style="justify-content:space-between;"><div><strong>${p.name}</strong><div class="small">Buka/Exp: ${p.date || '-'}</div></div><button class="btn danger" style="width:auto;padding:5px 9px;" onclick="delProduct(${i})">Hapus</button></div>`).join("");
+}
+function addProduct() { const name = document.getElementById("prodName").value.trim(), date = document.getElementById("prodDate").value; if (!name) return; const p = getState("products", []); p.push({ name, date }); setState("products", p); document.getElementById("prodName").value = ""; renderProducts(); }
+function delProduct(i) { const p = getState("products", []); p.splice(i, 1); setState("products", p); renderProducts(); }
+
+/* Catalog 54 Slots */
+function setCatalogFilter(f) { catalogFilter = f; renderCatalog(); }
+function renderCatalog() {
+  const face = getState("face_shape", "oval");
+  document.getElementById("styleTitle").textContent = { cowok: "Potongan Rambut Cowok", nonhijab: "Potongan Rambut Cewek", hijab: "Gaya Lipatan Hijab" }[currentMode];
+  document.getElementById("faceFilterPills").innerHTML = `
+    <button class="opt-pill ${catalogFilter === 'active' ? 'active' : ''}" onclick="setCatalogFilter('active')">Rekomendasi (${face.toUpperCase()})</button>
+    <button class="opt-pill ${catalogFilter === 'all' ? 'active' : ''}" onclick="setCatalogFilter('all')">Lihat Semua</button>
+  `;
+  let ids = catalogFilter === "active" ? (FACE_MAP[currentMode][face] || FACE_MAP[currentMode].oval) : Array.from(new Set(Object.values(FACE_MAP[currentMode]).flat()));
+  document.getElementById("catalogGrid").innerHTML = ids.map(id => {
+    const item = STYLE_ASSETS[id], custom = localStorage.getItem("sgh_img_" + id), src = custom || item.file, fb = makeFallbackSvg(item.title, item.file);
+    return `
+      <div class="style-card">
+        <div class="img-wrap">
+          <img src="${src}" onerror="this.onerror=null;this.src='${fb}'">
+          <div class="img-actions">
+            ${custom ? `<button class="mini-btn reset" onclick="resetCardPhoto('${id}')">↺</button>` : ''}
+            <label class="mini-btn">📷 Ganti<input type="file" accept="image/*" hidden onchange="updateCardPhoto('${id}', this)"></label>
+          </div>
+        </div>
+        <div class="style-card-body">
+          <span class="tag">${catalogFilter === 'active' ? face.toUpperCase() : 'Katalog'}</span>
+          <h4>${item.title}</h4><p>${item.desc}</p><span class="file-hint">${item.file}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+function compressAndStore(storageKey, file, cb) {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"), maxW = 480, scale = Math.min(1, maxW / img.width);
+      c.width = img.width * scale; c.height = img.height * scale;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      try { localStorage.setItem(storageKey, c.toDataURL("image/jpeg", 0.75)); cb(); }
+      catch { alert("Penyimpanan lokal penuh. Hapus beberapa foto kustom lama terlebih dahulu."); }
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function updateCardPhoto(id, input) { if (input.files[0]) compressAndStore("sgh_img_" + id, input.files[0], renderCatalog); }
+function resetCardPhoto(id) { localStorage.removeItem("sgh_img_" + id); renderCatalog(); }
+
+/* Capsule Wardrobe + One-Door Visual Glossary */
+function setCapsule(k) { capsuleKey = k; renderCapsule(); }
+function renderCapsule() {
+  const labels = [["casual", "Kasual"], ["smart", "Smart Casual"], ["earth", "Earth Tone"], ["mono", "Monokrom"]];
+  document.getElementById("capsulePills").innerHTML = labels.map(([k, l]) => `<button class="opt-pill ${capsuleKey === k ? 'active' : ''}" onclick="setCapsule('${k}')">${l}</button>`).join("");
+  const data = CAPSULE[currentMode][capsuleKey];
+  const outfitId = `outfit-${currentMode}-${capsuleKey}`;
+  const custom = localStorage.getItem("sgh_img_" + outfitId);
+  const fb = makeFallbackSvg(`Outfit ${labels.find(x=>x[0]===capsuleKey)[1]}`, data.img);
+
+  const rows = data.items.map(it => {
+    const valHtml = it.term
+      ? `<button class="term-link" onclick="openGlossary('${it.term}', false)">${it.text} ↗</button>`
+      : `<span style="text-align:right;max-width:65%;">${it.text}</span>`;
+    return `<div class="capsule-row"><strong style="color:var(--accent);">${it.label}</strong>${valHtml}</div>`;
+  }).join("");
+
+  document.getElementById("capsuleContent").innerHTML = `
+    <div class="img-wrap wide" style="border-radius:10px;margin-bottom:8px;">
+      <img src="${custom || data.img}" onerror="this.onerror=null;this.src='${fb}'">
+      <div class="img-actions">
+        ${custom ? `<button class="mini-btn reset" onclick="resetCardPhoto('${outfitId}');renderCapsule();">↺</button>` : ''}
+        <label class="mini-btn">📷 Ganti<input type="file" accept="image/*" hidden onchange="if(this.files[0]) compressAndStore('sgh_img_${outfitId}', this.files[0], renderCapsule)"></label>
+      </div>
+    </div>
+    ${rows}
+  `;
+}
+
+function openGlossary(id, fromAll = false) {
+  const g = GLOSSARY[id]; if (!g) return;
+  activeGlossaryId = id;
+  openedFromAllList = fromAll;
+  closeModal('allGlossaryModal');
+  const custom = localStorage.getItem("sgh_img_" + id);
+  document.getElementById("mBackBtn").style.display = fromAll ? "inline-flex" : "none";
+  document.getElementById("mTitle").textContent = g.name;
+  document.getElementById("mDesc").textContent = g.desc;
+  document.getElementById("mCut").textContent = g.cut;
+  document.getElementById("mMat").textContent = g.mat;
+  document.getElementById("mFileHint").textContent = `Kategori: ${g.cat} • File default: ${g.file}`;
+  document.getElementById("mImg").onerror = function() { this.onerror = null; this.src = makeFallbackSvg(g.name, g.file); };
+  document.getElementById("mImg").src = custom || g.file;
+  document.getElementById("mResetBtn").style.display = custom ? "inline-block" : "none";
+  document.getElementById("glossaryModal").classList.add("open");
+}
+
+function openAllGlossary() {
+  const cats = ["Semua", "Atasan", "Outer", "Bawahan", "Terusan", "Hijab", "Sepatu"];
+  document.getElementById("glossaryCatPills").innerHTML = cats.map(c => `<button class="opt-pill ${glossaryCatFilter === c ? 'active' : ''}" onclick="glossaryCatFilter='${c}';openAllGlossary();">${c}</button>`).join("");
+  const entries = Object.entries(GLOSSARY).filter(([_, g]) => glossaryCatFilter === "Semua" || g.cat === glossaryCatFilter);
+  document.getElementById("glossaryAllGrid").innerHTML = entries.map(([id, g]) => `
+    <button class="glossary-mini-card" onclick="openGlossary('${id}', true)">
+      <span>${g.cat}</span>
+      <strong>${g.name}</strong>
+    </button>
+  `).join("");
+  document.getElementById("allGlossaryModal").classList.add("open");
+}
+
+function closeModal(modalId) { document.getElementById(modalId).classList.remove("open"); }
+function updateGlossaryPhoto(input) {
+  if (!activeGlossaryId || !input.files[0]) return;
+  compressAndStore("sgh_img_" + activeGlossaryId, input.files[0], () => openGlossary(activeGlossaryId, openedFromAllList));
+}
+function resetGlossaryPhoto() {
+  if (!activeGlossaryId) return;
+  localStorage.removeItem("sgh_img_" + activeGlossaryId);
+  openGlossary(activeGlossaryId, openedFromAllList);
+}
+
+/* Studio Analysis */
+function loadPhoto(e) {
+  const file = e.target.files[0]; if (!file) return; stopCamera();
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.getElementById("previewCanvas"); c.width = img.width; c.height = img.height;
+      c.getContext("2d").drawImage(img, 0, 0); c.style.display = "block";
+      document.getElementById("studioPlaceholder").style.display = "none"; updateGuides();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+async function toggleCamera() {
+  const video = document.getElementById("cameraVideo"); if (camStream) { stopCamera(); return; }
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+    video.srcObject = camStream; video.style.display = "block";
+    document.getElementById("previewCanvas").style.display = "none";
+    document.getElementById("studioPlaceholder").style.display = "none";
+    document.getElementById("camBtn").textContent = "Tutup Kamera";
+    document.getElementById("captureBtn").style.display = "inline-flex"; updateGuides();
+  } catch { alert("Kamera tidak dapat diakses. Gunakan tombol Pilih Foto."); }
+}
+function stopCamera() {
+  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+  document.getElementById("cameraVideo").style.display = "none";
+  document.getElementById("camBtn").textContent = "Buka Kamera";
+  document.getElementById("captureBtn").style.display = "none";
+}
+function captureFrame() {
+  const v = document.getElementById("cameraVideo"), c = document.getElementById("previewCanvas");
+  c.width = v.videoWidth; c.height = v.videoHeight; c.getContext("2d").drawImage(v, 0, 0);
+  stopCamera(); c.style.display = "block";
+}
+function clearPhoto() {
+  stopCamera(); document.getElementById("previewCanvas").style.display = "none";
+  document.getElementById("studioPlaceholder").style.display = "block"; document.getElementById("photoInput").value = "";
+}
+document.getElementById("previewCanvas").addEventListener("click", function(e) {
+  const rect = this.getBoundingClientRect();
+  const x = Math.floor((e.clientX - rect.left) * (this.width / rect.width));
+  const y = Math.floor((e.clientY - rect.top) * (this.height / rect.height));
+  const p = this.getContext("2d").getImageData(x, y, 1, 1).data;
+  const r = p[0], g = p[1], b = p[2];
+  document.getElementById("skinSwatch").style.background = `rgb(${r},${g},${b})`;
+  document.getElementById("skinRgb").textContent = `RGB(${r}, ${g}, ${b}) • 100% Lokal`;
+  const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+  const tone = lum > 185 ? "Terang (Fair)" : lum > 140 ? "Kuning Langsat / Medium" : lum > 95 ? "Sawo Matang" : "Gelap (Deep)";
+  const diff = r - b, under = diff > 38 ? "Warm" : diff < 22 ? "Cool" : "Neutral";
+  document.getElementById("skinToneResult").textContent = `${tone} • ${under} Undertone`;
+  setState("detected_undertone", under.toLowerCase());
+});
+function updateGuides() {
+  const dahi = +document.getElementById("sDahi").value, pipi = +document.getElementById("sPipi").value;
+  const rahang = +document.getElementById("sRahang").value, panjang = +document.getElementById("sPanjang").value;
+  document.getElementById("vDahi").textContent = dahi + "%"; document.getElementById("vPipi").textContent = pipi + "%";
+  document.getElementById("vRahang").textContent = rahang + "%"; document.getElementById("vPanjang").textContent = panjang + "%";
+  const cx = 150, cy = 200, h = (panjang/100)*320, yTop = cy - h/2, yBot = cy + h/2;
+  const wD = (dahi/100)*260, wP = (pipi/100)*260, wR = (rahang/100)*260;
+  document.getElementById("overlayGuides").innerHTML = `
+    <line x1="${cx}" y1="${yTop}" x2="${cx}" y2="${yBot}" stroke="#2f6f5e" stroke-dasharray="4 4" stroke-width="2"/>
+    <line x1="${cx-wD/2}" y1="${yTop+h*0.2}" x2="${cx+wD/2}" y2="${yTop+h*0.2}" stroke="#10b981" stroke-width="2.5"/>
+    <line x1="${cx-wP/2}" y1="${yTop+h*0.48}" x2="${cx+wP/2}" y2="${yTop+h*0.48}" stroke="#f59e0b" stroke-width="2.5"/>
+    <line x1="${cx-wR/2}" y1="${yTop+h*0.78}" x2="${cx+wR/2}" y2="${yTop+h*0.78}" stroke="#38bdf8" stroke-width="2.5"/>
+  `;
+  let shape = "Oval";
+  if (panjang > pipi + 12) shape = "Panjang";
+  else if (pipi > dahi + 8 && pipi > rahang + 8) shape = "Diamond";
+  else if (Math.abs(pipi - panjang) <= 8 && rahang >= pipi - 6) shape = "Kotak";
+  else if (Math.abs(pipi - panjang) <= 10) shape = "Bulat";
+  else if (dahi > rahang + 8) shape = "Hati";
+  document.getElementById("faceFromOverlay").textContent = shape;
+}
+function saveAnalysis() {
+  const face = document.getElementById("qFace").value;
+  const v = document.getElementById("qVein").value, m = document.getElementById("qMetal").value;
+  const under = v === m ? v : "neutral";
+  setState("face_shape", face); setState("undertone", under);
+  renderCatalog(); renderStyle();
+  alert(`Tersimpan! Bentuk wajah: ${face.toUpperCase()} • Undertone: ${under.toUpperCase()}`);
+}
+
+/* Realistic SVG Outfit Generator */
+function setOutfitType(t) { outfitType = t; renderStyle(); }
+function renderStyle() {
+  const face = getState("face_shape", "oval"), under = getState("undertone", "warm");
+  document.getElementById("activeFaceLabel").textContent = face.toUpperCase();
+  document.getElementById("activeUndertoneLabel").textContent = under.toUpperCase();
+
+  const pills = currentMode === "cowok"
+    ? [["setelan", "Setelan"], ["outer", "Pakai Outer"]]
+    : currentMode === "nonhijab"
+    ? [["setelan", "Setelan"], ["outer", "Setelan + Outer"], ["dress", "Dress"], ["dress_outer", "Dress + Outer"]]
+    : [["setelan", "Setelan"], ["outer", "Setelan + Outer"], ["dress", "Gamis"], ["dress_outer", "Gamis + Outer"]];
+  document.getElementById("outfitTypePills").innerHTML = pills.map(([id, lbl]) => `<button class="opt-pill ${outfitType === id ? 'active' : ''}" onclick="setOutfitType('${id}')">${lbl}</button>`).join("");
+
+  const list = PALETTES[under] || PALETTES.warm, p = list[paletteIdx % list.length];
+  document.getElementById("bar60").style.background = p.d[1];
+  document.getElementById("bar30").style.background = outfitType.includes("outer") ? p.o[1] : p.s[1];
+  document.getElementById("bar10").style.background = p.a[1];
+
+  const isDress = outfitType.startsWith("dress"), hasOuter = outfitType.includes("outer"), isHijab = currentMode === "hijab";
+  document.getElementById("paletteLabels").innerHTML = isDress
+    ? `${isHijab ? 'Gamis' : 'Dress'} (60%): <strong>${p.d[0]}</strong>${hasOuter ? ` • Outer: <strong>${p.o[0]}</strong>` : ''} • ${isHijab ? 'Hijab & Sepatu' : 'Sepatu/Tas'}: <strong>${p.a[0]}</strong>`
+    : `Bawahan (60%): <strong>${p.d[0]}</strong> • Atasan Dalam (30%): <strong>${p.s[0]}</strong>${hasOuter ? ` • Outer: <strong>${p.o[0]}</strong>` : ''} • ${isHijab ? 'Hijab/Sepatu' : 'Sepatu'}: <strong>${p.a[0]}</strong>`;
+
+  const s = 'stroke="#334155" stroke-width="1.6" stroke-linejoin="round"';
+  let svgInner = '';
+  if (isHijab) {
+    svgInner += `<path d="M96 42 C96 14 144 14 144 42 L152 84 C132 94 108 94 88 84 Z" fill="${p.a[1]}" ${s}/>
+                 <ellipse cx="120" cy="46" rx="16" ry="19" fill="#f1d6c2" ${s}/>`;
+  } else {
+    svgInner += `<circle cx="120" cy="36" r="16" fill="#f1d6c2" ${s}/>
+                 <rect x="113" y="51" width="14" height="12" fill="#f1d6c2" ${s}/>`;
+  }
+
+  if (isDress) {
+    svgInner += `<path d="M92 64 L148 64 L166 232 L74 232 Z" fill="${p.d[1]}" ${s}/>
+                 <path d="M92 64 L66 132 L80 136 L98 86" fill="${hasOuter ? p.o[1] : p.d[1]}" ${s}/>
+                 <path d="M148 64 L174 132 L160 136 L142 86" fill="${hasOuter ? p.o[1] : p.d[1]}" ${s}/>`;
+    if (hasOuter) {
+      svgInner += `<path d="M90 62 L110 62 L106 216 L76 216 Z" fill="${p.o[1]}" ${s}/>
+                   <path d="M130 62 L150 62 L164 216 L134 216 Z" fill="${p.o[1]}" ${s}/>`;
+    }
+  } else {
+    svgInner += `<path d="M88 64 L152 64 L152 138 L88 138 Z" fill="${p.s[1]}" ${s}/>
+                 <path d="M108 64 L120 76 L132 64" fill="none" ${s}/>
+                 <path d="M88 64 L62 126 L77 132 L92 88" fill="${hasOuter ? p.o[1] : p.s[1]}" ${s}/>
+                 <path d="M152 64 L178 126 L163 132 L148 88" fill="${hasOuter ? p.o[1] : p.s[1]}" ${s}/>`;
+    if (hasOuter) {
+      svgInner += `<path d="M84 62 L110 62 L106 144 L80 144 Z" fill="${p.o[1]}" ${s}/>
+                   <path d="M130 62 L156 62 L160 144 L134 144 Z" fill="${p.o[1]}" ${s}/>`;
+    }
+    if (currentMode === "cowok") {
+      svgInner += `<path d="M88 138 L152 138 L156 232 L126 232 L120 174 L114 232 L84 232 Z" fill="${p.d[1]}" ${s}/>`;
+    } else {
+      svgInner += `<path d="M88 138 L152 138 L166 232 L74 232 Z" fill="${p.d[1]}" ${s}/>`;
+    }
+  }
+
+  svgInner += `<path d="M82 236 L112 236 L116 250 L74 250 Z" fill="${p.a[1]}" ${s}/>
+               <path d="M128 236 L158 236 L166 250 L124 250 Z" fill="${p.a[1]}" ${s}/>`;
+
+  document.getElementById("outfitPreview").innerHTML = `<svg viewBox="0 0 240 264" xmlns="http://www.w3.org/2000/svg">${svgInner}</svg>`;
+}
+function shufflePalette() { paletteIdx++; renderStyle(); }
+
+updateGuides();
+setMode(currentMode);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then((reg) => console.log('SW terdaftar:', reg.scope))
+      .catch((err) => console.log('SW gagal:', err));
+  });
+}
+</script>
+</body>
+</html>
